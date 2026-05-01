@@ -1,0 +1,2313 @@
+                        Online API Documentation
+
+Wizmo API
+
+The Wizmo API provides direct access for customers to create and track Wizmo shipments.
+We've prepared step-by-step instructions so you can quickly integrate with Wizmo, and start shipping right away.
+Start with our step-by-step instructions to quickly get started.
+
+API
+
+Our REST based API allows you to be up and running faster than ever.
+Working examples give your development team a head-start.
+
+Step-By-Step
+
+Our documentation, sample files, and Postman transactions reduce development time.
+
+Performance
+
+Our high-performance API will keep your operations team moving shipments.
+
+Wizmo API Basics
+
+Shipment Workflow
+
+For most API customers, the following shipment workflow will be appropriate
+         � Customer calls the Shipment API, specifying the shipper, consignee and shipment contents.
+         � Wizmo replies with:
+            A shipping label.
+            A tracking number that can be used with Tracking API
+         � Customer prints the shippling label and affixes it to their shipment.
+         � At end of day, Customer calls the Manifest API. All newly processed shipments are assigned to the manifest.
+         � Wizmo replies with a Manifest PDF
+         � Customer prints the Manfiest PDF, and sends it along with their shipments.
+         � A shipping label.
+         � A tracking number that can be used with Tracking API
+
+Manifesting
+
+A manifest groups all shipments together, and is used for tracking and invoicing.
+
+Customers can create manifests in three ways
+
+1) Pre-Assigned Job Numbers
+
+Some customers assign job numbers in advance. For these customers, specify the job number in the "jobnumber"
+field of the create shipment call. Finally call the manifest service with that same job number at the end of the day to
+
+version 2.0.28 - 27b-6                                                                                            1 of 37
+                                                                                            Online API Documentation
+
+complete the manifest.
+
+2) End-of-Day Job Numbers
+
+Other customers do not have pre-assigned job number (or any job number at all) . For these customers, include your
+job number in the call to the manfiest service. If you don't use job numbers, just use a CCYYMMDDHHMM date/time.
+
+When calling the manifest service in this manner, include the tracking number of every shipment in the manifest.
+
+3) Automatic Manifests
+
+If you don't want to call the manifest service, all un-manifested shipments will be automatically assigned to a nightly
+manifest.
+
+Tracking
+
+Customers can track their shipments with either their shipment reference number, or the carrier tracking number
+returned from the Shipment API call.
+
+Tracking data can be retreived in several ways:
+         � With the Tracking API. Use this to track individiual parcels or groups of undelivered parcels.
+         � With a tracking file, downloaded from the Wizmo website.
+         � With a tracking file posted via SFTP to your web server.
+
+If you're building your own database of tracking events, please don not use the individual tracking API calls. Use the
+FTP or batch tracking API, as documented in the trackign API service.
+
+Message Formats - JSON and XML
+
+The API supports both JSON and XML formats to support the widest variety of platforms.
+
+Each web service is comprised of a request and response message.
+
+All services use HTTPS POST (not GET) for communication.
+
+For each API call, the caller prepares a request document (JSON or XML) and posts it to our API endpoint via
+HTTPS. All modern programming lanugages are supported (e.g. Java, C#, PHP, Ruby, JS/ES/TypeScript, etc.).
+
+  User Accounts                                                                             2 of 37
+
+   Logon Credentials
+
+    Use your existing Wizmo Online credentials for all API calls.
+
+   Testing
+
+    Customers can begin development and testing right away with the following credentials:
+                     URL https://portal.shipwizmo.com/api
+
+                 User ID wizmo
+              Password shipdifferent
+
+version 2.0.28 - 27b-6
+                                                                                                    Online API Documentation
+
+Wizmo Online Security
+
+SSL
+
+All web services encrypt traffic with SSL to protect authentication credentials, shipper, and consignee data that is
+exchanged between customer applications and our web server.
+
+Basic Authentication
+
+Each web service is secured using standard HTTP Basic Authentication.
+
+Basic Authentication is also easy to use with Postman, an outstanding tool for debugging web service calls.
+
+Data Format and Data Types
+
+JSON Data Types
+
+The API conforms to the the following standards.
+         � Empty, optional, "null", or "false" attributes should not be included.
+
+Each data field is configured with a data type, as outlined below.
+
+Data Type                                                         Description
+
+Text                    Most attribute values are text based. We validate incoming text attributes to not be null if required,
+
+                        and not more than then specified length.
+
+Integer                 A whole number starting at 0. If a decimal value is provide it will be rounded to the highest /
+                        lowest integer value withtout warning.
+
+Decimal                 A decimal number with up to 3 decimal places
+
+Date Time               A date / time stamp combination, using the ISO 8601 standard in the format
+
+                        YYYY-MM-DDThh:mm:ss[.nnnnnnn][{+|-}hh:mm]
+                        For example, today's date
+
+Date                    2026-04-27T21:42:52
+                        NOTE: Time zone is optional, If the time zone is not included is assumed to be local time
+
+                        A date only, in the format "YYYY-MM-DD"
+                        For example, today's date
+
+Boolean                 2026-04-27
+Base64                  Use "1" or "true" to indicate that the flag / option is set to true, otherwise it's assumed to be false.
+                        Used to embed a file like a PDF, Image, or ZPL file.
+
+XML Data Types
+
+The XML used in this API is attribute centric and conforms to the the following standards.
+         � All data is included in attributes, elements are used to group attributes
+         � Elements are self-closing, and only contain a closing tag if they contain a child element.
+         � Empty, optional, "null", or "false" attributes are not included. Don't set attributes to "" if they do not contain a
+            value. False boolean attributes should not be included. Only include attributes if they are not null and if they
+
+version 2.0.28 - 27b-6                                                                                                            3 of 37
+                                                                                                    Online API Documentation
+
+         contain a value.
+
+Each data field is configured with a data type, as outlined below.
+
+Data Type                                                         Description
+
+Text                    Most attribute values are text based. We validate incoming text attributes to not be null if required,
+
+                        and not more than then specified length.
+
+Integer                 A whole number starting at 0. If a decimal value is provide it will be rounded to the highest /
+                        lowest integer value withtout warning.
+
+Decimal                 A decimal number with up to 3 decimal places
+
+Date Time               A date / time stamp combination, using the ISO 8601 standard in the format
+
+                        YYYY-MM-DDThh:mm:ss[.nnnnnnn][{+|-}hh:mm]
+                        For example, today's date
+
+Date                    2026-04-27T21:42:52
+                        NOTE: Time zone is optional, If the time zone is not included is assumed to be local time
+
+                        A date only, in the format "YYYY-MM-DD"
+                        For example, today's date
+
+Boolean                 2026-04-27
+Base64                  1 indicates "true" / "yes". NOTE: Only include boolean attributes when they are true.
+                        Used to embed a file like a PDF, Image, or ZPL file.
+
+Shipment Service
+
+The shipment sevice is used to prepare each shipment / parcel. It's typcially called from software in the customer
+terminal, as part of a job. Send the shipment addressess (sender / consingnee) and parcel details for customs. The
+service returns a shipping label, and tracking number.
+
+Request Message
+
+Sample request, with return to shipper indicated. Don't specifiy a return address in this case.
+
+{
+                                  "shipment": {
+                                  "service": "wizmointernationalfullytrackedddu",
+                                  "test": true,
+                                  "account": "ABC",
+                                  "datetime": "2019-06-18T13:04:53.295Z",
+                                  "reference": "123-12345",
+                                  "value": 10.00,
+                                  "currency": "USD",
+                                  "uom": "kg",
+                                  "weight": 0.82,
+                                  "originterminal": "YYZ",
+                                  "shipper": {
+                                  "name": "ABC Company",
+                                  "attention": "Robert Dobolina",
+                                  "addr1": "123 Main Street",
+
+version 2.0.28 - 27b-6                                                                                                   4 of 37
+                                                                                            Online API Documentation
+
+                                       "addr2": "Apartment 123",                            5 of 37
+                                       "city": "New York",
+                                       "state": "NY",
+                                       "country": "US",
+                                       "postal": "3195",
+                                       "phone": "212 234 1400",
+                                       "email": "support@wizmo.com"
+                                       },
+                                       "consignee": {
+                                       "name": "Eiffel Tower",
+                                       "attention": "Robert Dobolina",
+                                       "addr1": "Champ de Mars",
+                                       "addr2": "5 Avenue Anatole",
+                                       "city": "Paris",
+                                       "state": "",
+                                       "country": "FR",
+                                       "postal": "75007",
+                                       "phone": "212 234 1400",
+                                       "email": "support@wizmo.com"
+                                       },
+                                       "item": [
+                                       {
+                                       "description": "iPad",
+                                       "qty": 5,
+                                       "unit": "pc",
+                                       "value": 10.00,
+                                       "origin": "CN"
+                                       }
+                                       ]
+                                       }
+                                       }
+
+    Sample request, with multiple items in a single parcel.
+
+     {
+                                       "shipment": {
+                                       "service": "wizmointernationalpartiallytrackedddu",
+                                       "test": "1",
+                                       "account": "ABC",
+                                       "datetime": "2019-06-18T13:04:53.295Z",
+                                       "reference": "123-12345",
+                                       "value": "260",
+                                       "currency": "USD",
+                                       "uom": "kg",
+                                       "weight": "0.82",
+                                       "originterminal": "YYZ",
+                                       "shipper": {
+                                       "name": "ABC Company",
+                                       "attention": "Robert Dobolina",
+                                       "addr1": "123 Main Street",
+
+version 2.0.28 - 27b-6
+                                       "addr2": "Apartment 123",        Online API Documentation
+                                       "city": "New York",
+                                       "state": "NY",                                                      6 of 37
+                                       "country": "US",
+                                       "postal": "3195",
+                                       "phone": "212 234 1400",
+                                       "email": "support@wizmo.com"
+                                       },
+                                       "consignee": {
+                                       "name": "Eiffel Tower",
+                                       "attention": "Robert Dobolina",
+                                       "addr1": "Champ de Mars",
+                                       "addr2": "5 Avenue Anatole",
+                                       "city": "Paris",
+                                       "state": "",
+                                       "country": "FR",
+                                       "postal": "75007",
+                                       "phone": "212 234 1400",
+                                       "email": "support@wizmo.com"
+                                       },
+                                       "item": [
+                                       {
+                                       "description": "iPad",
+                                       "qty": "5",
+                                       "unit": "pc",
+                                       "value": "250.00",
+                                       "origin": "CN"
+                                       },
+                                       {
+                                       "description": "iPad Case",
+                                       "qty": "5",
+                                       "unit": "pc",
+                                       "value": "10.00",
+                                       "origin": "CN"
+                                       }
+                                       ]
+                                       }
+                                       }
+
+    Sample request, with multiple shipments in a request.
+
+     {
+       "shipment": [
+          {
+              "shipmentgroup": "1",
+              "shipmentgroupitemreference": "testref1",
+              "labelformat": "ZPL",
+              "service": "groundcourierUS",
+              "originterminal": "YVR",
+              "account": "ABC",
+
+version 2.0.28 - 27b-6
+              "reference": "testSG1.007",                Online API Documentation
+              "datetime": "2020-06-05 23:39:07.0000",
+              "value": "250.0",                                                             7 of 37
+              "currency": "USD",
+              "uom": "LB",
+              "weight": "2.0",
+              "length": "14.0",
+              "width": "11.0",
+              "height": "3.0",
+              "shipper": {
+
+                  "name": "ABC Account",
+                  "addr1": "125 Main St",
+                  "city": "BLAINE",
+                  "state": "WA",
+                  "country": "US",
+                  "postal": "98230",
+                  "phone": "123456789"
+              },
+              "consignee": {
+                  "name": "TEST",
+                  "addr1": "1583 Test RD",
+                  "city": "DACULA",
+                  "state": "GA",
+                  "country": "US",
+                  "postal": "30019",
+                  "phone": "123456789"
+              },
+              "item": {
+                  "description": "iPad",
+                  "qty": "5",
+                  "unit": "pc",
+                  "value": "250.00",
+                  "origin": "CN"
+              }
+          },
+          {
+              "shipmentgroup": "1",
+              "shipmentgroupitemreference": "testref2",
+              "labelformat": "ZPL",
+              "service": "groundcourierUS",
+              "originterminal": "YVR",
+              "account": "ABC",
+              "reference": "testSG1.007",
+              "datetime": "2020-06-05 23:39:07.0000",
+              "value": "10.0",
+              "currency": "USD",
+              "uom": "LB",
+              "weight": "12.0",
+              "length": "14.0",
+              "width": "11.0",
+
+version 2.0.28 - 27b-6
+                                                                                                 Online API Documentation
+
+         "height": "3.0",
+         "shipper": {
+
+            "name": "ABC Account",
+            "addr1": "125 Main St",
+            "city": "BLAINE",
+            "state": "WA",
+            "country": "US",
+            "postal": "98230",
+            "phone": "123456789"
+         },
+         "consignee": {
+            "name": "TEST",
+            "addr1": "1583 Test RD",
+            "city": "DACULA",
+            "state": "GA",
+            "country": "US",
+            "postal": "30019",
+            "phone": "123456789"
+         },
+         "item": {
+            "description": "iPad Case",
+            "qty": "5",
+            "unit": "pc",
+            "value": "10.00",
+            "origin": "CN"
+         }
+     }
+ ]
+}
+
+Sample request, with return to shipper indicated. Don't specifiy a return address in this case.
+
+<xml>
+ <shipment service="wizmointernationalfullytrackedddu" test="1" account="ABC" datetime="2019-06-
+
+18T13:04:53.295Z" reference="123-12345" value="10" currency="USD" uom="kg" weight="0.82"
+originterminal="YYZ">
+
+     <shipper name="ABC Company" attention="Robert Dobolina" addr1="123 Main Street"
+addr2="Apartment 123" city="New York" state="NY" country="US" postal="3195" phone="212 234 1400"
+email="support@wizmo.com" />
+
+     <consignee name="Eiffel Tower" attention="Robert Dobolina" addr1="Champ de Mars" addr2="5
+Avenue Anatole" city="Paris" state="" country="FR" postal="75007" phone="212 234 1400"
+email="support@wizmo.com" />
+
+     <item description="iPad" qty="5" unit="pc" value="10.00" origin="CN" />
+ </shipment>
+</xml>
+
+Sample request, with multiple items in a single parcel.
+
+<xml>
+ <shipment service="wizmointernationalpartiallytrackedddu" test="1" account="ABC"
+
+version 2.0.28 - 27b-6                                                                           8 of 37
+                                                                                          Online API Documentation
+
+datetime="2019-06-18T13:04:53.295Z" reference="123-12345" value="260" currency="USD" uom="kg"
+weight="0.82" originterminal="YYZ">
+
+     <shipper name="ABC Company" attention="Robert Dobolina" addr1="123 Main Street"
+addr2="Apartment 123" city="New York" state="NY" country="US" postal="3195" phone="212 234 1400"
+email="support@wizmo.com" />
+
+     <consignee name="Eiffel Tower" attention="Robert Dobolina" addr1="Champ de Mars" addr2="5
+Avenue Anatole" city="Paris" state="" country="FR" postal="75007" phone="212 234 1400"
+email="support@wizmo.com" />
+
+     <item description="iPad" qty="5" unit="pc" value="250.00" origin="CN" />
+     <item description="iPad Case" qty="5" unit="pc" value="10.00" origin="CN" />
+ </shipment>
+</xml>
+
+Sample request, with multiple shipments in a request.
+
+<xml>
+  <shipment shipmentgroup="1" shipmentgroupitemreference="testref1" labelformat="ZPL"
+
+service="groundcourierUS" originterminal="YVR" account="ABC" reference="testSG1.007"
+datetime="2021-07-26 23:39:07.0000" value="250.0" currency="USD" uom="LB" weight="2.0"
+length="14.0" width="11.0" height="3.0">
+
+     <shipper name="ABC Account" addr1="125 Main St" city="BLAINE" state="WA" country="US"
+postal="98230" phone="123456789" />
+
+     <consignee name="TEST" addr1="1583 Test RD" city="DACULA" state="GA" country="US"
+postal="30019" phone="123456789" />
+
+     <item description="iPad" qty="5" unit="pc" value="250.00" origin="CN" />
+  </shipment>
+  <shipment shipmentgroup="1" shipmentgroupitemreference="testref2" labelformat="ZPL"
+service="groundcourierUS" originterminal="YVR" account="ABC" reference="testSG1.007"
+datetime="2021-07-26 23:39:07.0000" value="10.0" currency="USD" uom="LB" weight="12.0"
+length="14.0" width="11.0" height="3.0">
+
+     <shipper name="ABC Account" addr1="125 Main St" city="BLAINE" state="WA" country="US"
+postal="98230" phone="123456789" />
+
+     <consignee name="TEST" addr1="1583 Test RD" city="DACULA" state="GA" country="US"
+postal="30019" phone="123456789" />
+
+     <item description="iPad Case" qty="5" unit="pc" value="10.00" origin="CN" />
+  </shipment>
+</xml>
+
+shipment
+
+Represents a single shipment
+
+          Name                               Description               Type     Optional      Sample Value
+service                 See reference values for "apiservice"        Text (50)            IPA
+test                                                                 boolean    Optional  1
+                        Specify 1 to indicate that this is a test               Optional
+labelformat             shipment                                     Text (10)  Optional  PDF
+account                                                              Text (30)            ABC
+                        See reference values for "labelformat"
+
+                        Account code, optional except for customers
+                        supporting multiple accounts
+
+version 2.0.28 - 27b-6                                                                                      9 of 37
+                                                                                             Online API Documentation
+
+          Name                               Description                  Type     Optional      Sample Value
+originterminal          3 Letter IATA code of the origin                Text (4)   Optional  YYZ
+                        terminal.Optional except for customers
+reference               terminal is not configured                      Text (40)  Optional  123-12345
+                                                                                   Optional
+datetime                Customer reference code that uniquely           datetime             2017-07-
+jobnumber               idenfies this shipment. The value will be                  Optional  18T13:04:53
+                        included in the shipping label and invoice      Text (30)  Optional  54321
+costcentre              data. Duplicate reference values will trigger              Optional
+value                   an error.                                       Text (50)  Optional  Project 123
+currency                                                                Decimal    Optional  10.99
+                        Local Date Time                                 (2)        Optional  CAD
+uom                                                                     Text (3)   Optional
+weight                  Job number that groups shipments together.                 Optional  KG
+leaveatdoor             Optional if calling the manifest with each      Text (2)   Optional  1.123
+signature               shipment in the job.                            Decimal    Optional  1
+donotdropship                                                           (4)        Optional  1
+dimunit                 Additional billing reference for charge-backs   boolean    Optional  1
+length                                                                             Optional  CM
+width                   Total value of all items.                       boolean    Optional  20.0
+height                                                                  boolean    Optional  15.5
+insurance               Currency for shipment, item, and insured                             3.0
+                        value. Use 3 character ISO 4217 Currency        Text (2)             1
+insuredvalue            Code (ie USD, CAD, AUD, GBP, EUR)
+dangerous                                                               Decimal              100.00
+automanifestdisable     Unit of measure (LB or KG. KG by default)       (2)                  1
+                                                                        Decimal
+shipmentgroup           Total weight of the shipment, in the specified  (2)
+shipmentgroupitemre     unit of measure                                 Decimal
+ference                                                                 (2)
+palletcount             Instructs driver to leave at door               Text ()
+crossdock               (incompatible with signature)
+                                                                        Decimal
+                        Indicates is a signature is required.           (2)
+                                                                        boolean
+                        Delivery driver should not leave the parcel at  boolean
+                        the door, if no one is there to receive it.
+                                                                        boolean
+                        Dimension Unit (IN = inches, CM =               Text ()
+                        Centimeters) Defaults to CM if not specified
+                                                                        int
+                        Length of Parcel, in the specified              boolean
+                        dimensional units
+
+                        Width of Parcel in specified dimensional
+                        units
+
+                        Height of parcel in specified dimensional
+                        units
+
+                        Indicate if you wish to insure the parcel. See
+                        your customer contract for insurance
+                        coverage terms.
+
+                        Insured value, in the same currency
+                        identified in the shipment value.
+
+                        Indicates dangerous goods
+
+                        If you don't want to automatically manifest
+                        this shipment, set this attribute to "1",
+                        otherwise do not provide it
+
+                        If it is a multi-shipment request
+
+                        Reference # for each shipment in the multi-
+                        shipment request
+
+                        Required for Pallet Line Haul service only
+
+                        Required for Pallet Line Haul service only
+
+version 2.0.28 - 27b-6                                                                                         10 of 37
+                                                                                            Online API Documentation
+
+                Name                         Description                 Type     Optional      Sample Value
+      custsortcode                                                     Text ()    Optional
+                        This sort code can be configured to be print                        CustomerRef2
+      reference2        at the top of some service label, usually not  Text (40)  Optional  CustomerOrder1
+                        configured                                     Text (40)  Optional
+      ordernumber                                                      boolean    Optional
+                        Alternate reference number, will be included
+      includereturn     on invoice details report                      Text (50)  Optional
+                                                                       Text (50)  Optional
+      returnservice     Customer Order Number, will be included on
+      iossid            invoice details report                         Text (50)  Optional
+                                                                       boolean    Optional
+      recipienttaxid    Specify 1 to include an additional page with
+      holdforpickup     your label response if available for the
+                        selected service.
+   shipper
+                        See reference values for "returnservice"
+                Name
+      name              The Import One-Stop Shop ID (iossid) is the
+      attention         electronic tax ID required to comply with EU
+                        VAT e-commerce obligations starting July 1,
+      addr1             2021
+      addr2
+      addr3             Recipient Tax ID
+      city
+      state             Keep shipment at post office for pickup(if
+                        supported by carrier)
+      country
+      postal                                 Description                 Type     Optional      Sample Value
+      phone             name of shipper or consignee                   Text (80)  Optional  ABC Company
+      email                                                            Text (80)            Robert Dobolina
+                        2nd, optional name of the shipper or
+   consignee            consignee                                      Text (80)  Optional  123 Main Street
+                                                                       Text (80)  Optional  Apartment 123
+                Name    Address line 1                                 Text (80)
+      name                                                             Text (80)  Optional  New York
+      attention         Address line 2                                 Text (50)            NY
+
+      addr1             Address line 3                                 Text (2)   Optional  US
+      addr2                                                            Text (20)  Optional  00123
+      addr3             City                                           Text (40)            212 788 1400
+                                                                       Text (50)            support@wizmo.com
+version 2.0.28 - 27b-6  State / Province. Use standard postal
+                        abbreviations. Required for AU, US
+
+                        ISO 3166 Alpha 2 letter country code
+
+                        Postal Code
+
+                        Local phone number
+
+                        email address, used for follow-up
+                        communication
+
+                                             Description                 Type     Optional      Sample Value
+                        name of shipper or consignee                   Text (80)  Optional  ABC Company
+                        2nd, optional name of the shipper or           Text (80)            Robert Dobolina
+                        consignee
+                        Address line 1                                 Text (80)  Optional  123 Main Street
+                        Address line 2                                 Text (80)  Optional  Apartment 123
+                        Address line 3                                 Text (80)
+
+                                                                                                              11 of 37
+                                                                                             Online API Documentation
+
+         Name                                Description                  Type     Optional      Sample Value
+                        City                                            Text (80)  Optional  New York
+city                                                                    Text (50)            NY
+state                   State / Province. Use standard postal
+                        abbreviations. Required for AU, US
+country                                                                 Text (2)   Optional  US
+postal                  ISO 3166 Alpha 2 letter country code            Text (20)  Optional  00123
+phone                                                                   Text (40)            212 788 1400
+email                   Postal Code                                     Text (50)            support@wizmo.com
+
+                        Local phone number
+
+                        email address, used for follow-up
+                        communication
+
+return
+
+Specify a return address, if the return to shipper is not indicated.
+
+          Name                               Description                  Type     Optional      Sample Value
+name                    name of shipper or consignee                    Text (80)  Optional  ABC Company
+attention                                                               Text (80)            Robert Dobolina
+                        2nd, optional name of the shipper or
+addr1                   consignee                                       Text (80)  Optional  123 Main Street
+addr2                                                                   Text (80)  Optional  Apartment 123
+addr3                   Address line 1                                  Text (80)
+city                                                                    Text (80)  Optional  New York
+state                   Address line 2                                  Text (50)            NY
+
+country                 Address line 3                                  Text (2)   Optional  US
+postal                                                                  Text (20)  Optional  00123
+phone                   City                                            Text (40)            212 788 1400
+email                                                                   Text (50)            support@wizmo.com
+                        State / Province. Use standard postal
+                        abbreviations. Required for AU, US
+
+                        ISO 3166 Alpha 2 letter country code
+
+                        Postal Code
+
+                        Local phone number
+
+                        email address, used for follow-up
+                        communication
+
+item
+
+Include 1 item element for each item in the shipment.
+
+                Name                         Description                  Type     Optional Sample Value
+      itemcode          Account Item identifier / SKU                              Optional SKU-123
+      description                                                       Text
+      qty               Description of the item                         (100)                     iPad Case
+      unit
+      value             Quantity. The number of items, must be at       Text                      5
+      hscode            least 1                                         (500)
+      origin            Type of item (box, pc, carton)
+                        Total value for all items. If each piece costs  int
+version 2.0.28 - 27b-6  2.00, and qty=5, then indicate 10.00
+                        Harmonzation Code                               Text (25)  Optional  pc
+                        Country of origin. Specify the ISO 3166-1                  Optional  10.00
+                        Alpha 2 Letter code for the country of origin   Decimal
+                                                                        (2)                  OU812
+                                                                                             CN
+                                                                        Text (30)
+
+                                                                        Text (2)
+
+                                                                                                               12 of 37
+                                                                   Online API Documentation
+
+          Name                               Description             Type Optional Sample Value
+exportreason            Identifies why the item is being exported  Text (15) Optional Sale
+                        (Sale, Gift, etc.)
+ordernumber                                                        Text ()
+                        -
+
+Response Message
+
+Sample shipment response with ZPL label.
+
+{
+ "shipmentresponse": {
+     "tracknbr": "1234567",
+     "label": "^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20\n^FO12...Value Truncated"
+ }
+
+}
+
+Multiple shipment response with ZPL label.
+
+{
+ "shipmentresponse": [
+     {
+         "tracknbr": "794611584573",
+         "label": "^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20\n^FO12...Value Truncated",
+         "shipmentgroupitemreference": "ref1"
+     },
+     {
+         "tracknbr": "794611584610",
+         "label": "^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20\n^FO12...Value Truncated",
+         "shipmentgroupitemreference": "ref2"
+     },
+     {
+         "tracknbr": "794611584643",
+         "label": "^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20\n^FO12...Value Truncated",
+         "shipmentgroupitemreference": "ref3"
+     }
+ ]
+
+}
+
+Sample shipment response with ZPL label.
+
+<xml>
+ <shipmentresponse tracknbr="1234567"
+
+label="^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20&#xA;^FO12...Value Truncated" />
+</xml>
+
+Multiple shipment response with ZPL label.
+
+<xml>
+ <shipmentresponse tracknbr="794611584573"
+
+label="^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20&#xA;^FO12...Value Truncated"
+
+version 2.0.28 - 27b-6                                                                           13 of 37
+                                                                                   Online API Documentation
+
+shipmentgroupitemreference="ref1" />
+  <shipmentresponse tracknbr="794611584610"
+
+label="^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20&#xA;^FO12...Value Truncated"
+shipmentgroupitemreference="ref2" />
+
+  <shipmentresponse tracknbr="794611584643"
+label="^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20&#xA;^FO12...Value Truncated"
+shipmentgroupitemreference="ref3" />
+</xml>
+
+shipmentresponse
+
+The shipment response is returned in response to the shipment request. Callers should first check for any error
+nodes before processing the response. The response contains a tracking number, and shipping label.
+
+          Name                               Description                  Type     Optional Sample Value
+tracknbr                                                                Text (30)                 8675309
+                        Tracking Number that can be used for all        Text (3)
+                        subsequent tracking requests.                              Optional PDF
+                                                                        Text ()
+labelformat             PDF, PNG or ZPL returned. ZPL is not base       Text ()    Optional RT123123
+                        64 encoded. PDF and PNG are base 64
+                        encoded.                                        Text ()    Optional
+
+label                   Shipping Label in the specified label format    Text ()    Optional
+                                                                                   Optional
+returntracknbr          If a return label is requested with the         Text (50)  Optional
+                        "includereturn" attribute, and available for    Text ()    Optional
+                        the requested service, the tracking number      Text (50)
+                        of the return label will be provided here.
+
+returnlabel             If a return label is requested with the
+                        "includereturn" attribute, and available for
+                        the requested service, the return label will
+                        be returned here.If an error encountered
+                        creating a return label, the original shipment
+                        will be cancelled.
+
+service                 If the lowcost service is specified, the
+                        'service' attribute will return service of the
+                        label being returned
+
+carrier                 Carrier Name
+
+url                     Carrier Tracking URL
+
+shipmentgroupitemre Reference # for each shipment if the multi-
+
+ference                 shipment request
+
+Cancel Shipment Service
+
+The cancel shipment service allows customers to cancel a shipment that was earlier created using the create
+shipment API. It's used rarely, typically in cases where a customer cancels an order before it's actually shipped.
+Shipments can be cancelled up to the point that they are included in a daily manifest.
+
+Request Message
+
+Cancel shipment. Shipments may be cancelled as long as they have not yet been scanned.Either tracking # or the
+reference # can be used to cancel shipment.
+
+version 2.0.28 - 27b-6                                                                                              14 of 37
+                                                                                               Online API Documentation
+
+{
+ "cancelshipment": {
+     "tracknbr": "1234567890",
+     "account" : "ABC"
+ }
+
+}
+
+Cancel shipment. Shipments may be cancelled as long as they have not yet been scanned.Either tracking # or the
+reference # can be used to cancel shipment.
+
+<xml>
+  <cancelshipment tracknbr="1234567890" account="ABC" />
+
+</xml>
+
+cancelshipment
+
+Identifies a shipment to cancel, shipments must be cancelled before closing the manifest job.
+
+          Name                               Description                 Type     Optional         Sample Value
+tracknbr                Tracking number, assigned to the shipment      Text (50)  Optional     1234567890
+account                                                                Text ()
+                        Account code, optional except for customers
+                        supporting multiple accounts
+
+Response Message
+
+Response
+
+{
+ "cancelshipmentresponse": {
+     "tracknbr": "1234567890",
+     "status": "Success"
+ }
+
+}
+
+Response
+
+<xml>
+  <cancelshipmentresponse tracknbr="1234567890" status="Success" />
+
+</xml>
+
+cancelshipmentresponse
+
+Indicates the status of the cancelled shipment.
+
+          Name                               Description                 Type     Optional         Sample Value
+tracknbr                Tracking number assigned to the shipment       Text (50)               1234567890
+status                                                                 Text (10)               Success
+                        "Success", if the cancellation was sucessful,
+                        otherwise see the error element.
+
+version 2.0.28 - 27b-6                                                                                           15 of 37
+                                                                              Online API Documentation
+
+Return Label Service
+
+The return label service generates a return label for a shipment.The generated return label will use the existing
+information from the original shipment. If a return address was specified in the original shipment request, that address
+will be the "to" address on the label, otherwise the original "shipper" address will be used as the "to" address. The
+"from" address will be the original shipment label "consignee" address. While you can specify a return label when
+creating a shipment using the includelabel attribute on the shipment request, you can also request a Return label for
+any existing shipment using this service. Either tracking # or the reference # can be used to cancel shipment.
+
+Request Message
+
+{
+ "return": {
+     "tracknbr": "1234567890"
+ }
+
+}
+
+<xml>
+  <return tracknbr="1234567890" />
+
+</xml>
+
+Response Message
+
+Response
+
+{
+ "returnresponse": {
+     "tracknbr": "1234567890",
+     "status": "Success"
+ }
+
+}
+
+Response
+
+<xml>
+  <returnresponse tracknbr="1234567890" status="Success" />
+
+</xml>
+
+returnresponse
+
+The shipment response is returned in response to the shipment request. Callers should first check for any error
+nodes before processing the response. The response contains a tracking number, and shipping label.
+
+          Name                               Description             Type     Optional Sample Value
+returntracknbr                                                     Text (30)                 RT123123
+labelformat             The tracking number of the return label.   Text (3)
+                                                                              Optional PDF
+                        PDF, PNG or ZPL returned. ZPL is not base
+                        64 encoded. PDF and PNG are base 64
+                        encoded.
+
+version 2.0.28 - 27b-6                                                                                           16 of 37
+                                                                                         Online API Documentation
+
+          Name                               Description              Type     Optional  Sample Value
+returnlabel             Return Label in the specified label format  Text ()
+
+Reprint Shipment Service
+
+The reprint service allows customers to re-retrieve a label. It's rarely used, typically only if a label is corrupted during
+printing.
+
+Request Message
+
+Re-print label.
+
+{
+ "reprint": {
+     "tracknbr": "1234567890"
+ }
+
+}
+
+Re-print label.
+
+<xml>
+  <reprint tracknbr="1234567890" />
+
+</xml>
+
+reprint
+
+Re-print the label
+
+          Name                               Description              Type     Optional      Sample Value
+tracknbr                Tracking number, assigned to the shipment   Text (50)  Optional  1234567890
+account                 -                                           Text ()
+
+Response Message
+
+Sample label re-print response with base64 encoded ZPL label.
+
+{
+ "reprintresponse": {
+     "tracknbr": "1234567890",
+     "label": "XlhBDQpeUE9ODQpeUFJDDQpeTEgwLDBeRlMNCl5MTDEyMTgNCl...Value Truncated"
+ }
+
+}
+
+Sample label re-print response with base64 encoded ZPL label.
+
+<xml>
+ <reprintresponse tracknbr="1234567890"
+
+label="XlhBDQpeUE9ODQpeUFJDDQpeTEgwLDBeRlMNCl5MTDEyMTgNCl...Value Truncated" />
+
+version 2.0.28 - 27b-6                                                                                                        17 of 37
+                                                                                 Online API Documentation
+
+</xml>
+
+reprintresponse
+
+-
+
+             Name                            Description                Type     Optional Sample Value
+   tracknbr             Tracking number to be reprinted               Text (50)
+   label                                                              base64                    Base 64 File Content
+   returntracknbr       Base 64 label                                 Text ()    Optional
+                                                                                 Optional Base 64 File Content
+   returnlabel          Return Tracking # if the shipment has return  base64
+                        label
+
+                        Base 64 return label if the shipment has
+                        return label
+
+Manifest Service
+
+The manifest service is used to group an entire shipment together. Customers that can pre-establish a job number at
+the start of the day, should use it with every create service call. They can then call the manifest service with that job
+number to generate a manifest. If you can't generate a job number in advance, just call the service at the end of the
+day and specify each tracking number to be included. Examples for both methods appear below.
+
+Request Message
+
+Sample manifest, closes all shipments created with job number 12345
+
+{
+  "manifest": {
+     "jobnumber": "12345",
+     "datetime": "2019-06-18T13:04:53.295Z"
+  }
+
+}
+
+Sample manifest, creates job number 12345, and assigns shipments T1, T2, T3 to job number 12345.
+
+{
+  "manifest": {
+     "jobnumber": "12345",
+     "datetime": "2017-07-18T13:04:53.295Z",
+     "shipment": [
+         {
+             "tracknbr": "T1"
+         },
+         {
+             "tracknbr": "T2"
+         },
+         {
+             "tracknbr": "T3"
+         }
+
+version 2.0.28 - 27b-6                                                           18 of 37
+                                                                                          Online API Documentation
+
+     ]
+ }
+}
+
+Sample manifest, closes all shipments created with job number 12345
+
+<xml>
+ <manifest jobnumber="12345" datetime="2019-06-18T13:04:53.295Z" />
+
+</xml>
+
+Sample manifest, creates job number 12345, and assigns shipments T1, T2, T3 to job number 12345.
+
+<xml>
+  <manifest jobnumber="12345" datetime="2017-07-18T13:04:53.295Z">
+     <shipment tracknbr="T1" />
+     <shipment tracknbr="T2" />
+     <shipment tracknbr="T3" />
+  </manifest>
+
+</xml>
+
+manifest
+
+Used to close a manifest job, and retrieve the manifest PDF document.When a client has not closed shipments to a
+jobnumber by 11:50pm (EDT) the system will automatically close all open shipments to an automatically generated
+jobnumber. Exceptions for any shipments processed in the last hour.
+
+          Name                               Description               Type     Optional      Sample Value
+jobnumber               The job number to be closed.                 Text (30)  Optional  12345
+datetime                Local Date Time                              datetime
+                                                                                          2019-06-
+account                 Account code, optional except for customers  Text ()              01T12:34:00
+                        supporting multiple accounts
+
+shipment
+
+Optional. Specifies the shipments in the manifest. Use this for end of day processing when the job is not known at the
+time the create shipment call was made.
+
+          Name                               Description               Type     Optional      Sample Value
+tracknbr                Tracking number of the parcel                Text (50)  Optional  1234567890
+palletref               Optional pallet reference #
+                                                                     Text
+                                                                     (250)
+
+Response Message
+
+Sample manifest response with Base 64 encoded PDF
+
+{
+ "manifestresponse": {
+
+version 2.0.28 - 27b-6                                                                                            19 of 37
+                                                                                      Online API Documentation
+
+     "jobnumber": "12345",
+     "manifestpdf": "JVBERi0xLjUNJeLjz9MNCjcgMCBvYmoNPDwvTGluZWFyaXplZC...Value Truncated"
+ }
+}
+
+Sample manifest response with Base 64 encoded PDF
+
+<xml>
+  <manifestresponse jobnumber="12345"
+
+manifestpdf="JVBERi0xLjUNJeLjz9MNCjcgMCBvYmoNPDwvTGluZWFyaXplZC...Value Truncated" />
+</xml>
+
+manifestresponse
+
+Contains the manifest PDF for the requested manifest job.
+
+          Name                               Description           Type     Optional      Sample Value
+jobnumber                                                        Text (30)            12345
+                        The manifest job number provided in the
+manifestpdf             request.                                 base64               base 64 PDF content
+                                                                                      here...Base 64 File
+                        Base 64 encoded PDF document describing                       Content
+                        the job, includes customer account
+                        information, total weight and shipment
+                        count.
+
+Tracking Service
+
+Use the tracking service for ad-hoc tracking data for a single shipment, or pass in type="new" to see all tracking
+events you have not yet downloaded. Retrieve tracking events for all of your shipments with the "new" tracking events
+method. This the fastest and most efficient way to build and maintain a local database of tracking events. The
+response to this service call will include all new tracking events, since the last tracking call. Call the service every 15
+minutes to stay up-to-date on all tracking data associated with your shipments.
+
+Request Message
+
+To maintain a local database, call the service with type='new' every 15 minutes.
+
+{
+ "tracking": {
+     "type": "new",
+     "account": "ABC"
+ }
+
+}
+
+Use this for debugging and tracking a single shipment. NOTE: Single Shipment Tracking is limited to 60 calls /
+minute, it's a poor way to maintain a local database of tracking events.
+
+{
+ "tracking": {
+     "tracknbr": "1234567890"
+
+version 2.0.28 - 27b-6                                                                                          20 of 37
+                                                                                            Online API Documentation
+
+ }
+}
+
+To maintain a local database, call the service with type='new' every 15 minutes.
+
+<xml>
+ <tracking type="new" account="ABC" />
+
+</xml>
+
+Use this for debugging and tracking a single shipment. NOTE: Single Shipment Tracking is limited to 60 calls /
+minute, it's a poor way to maintain a local database of tracking events.
+
+<xml>
+  <tracking tracknbr="1234567890" />
+
+</xml>
+
+tracking
+
+Specifies the tracking number of a specific number to track.
+
+          Name                               Description                 Type     Optional      Sample Value
+tracknbr                                                               Text (50)  Optional  1234567890
+type                    Tracking number of the parcel to be tracked.   Text (6)   Optional  new
+                        This can be the tracking number, white label
+account                 tracking number, or customer reference         Text (30)  Optional  ABC
+limit                   number.                                        Text (6)   Optional  100000
+
+                        Specify "new" to get all new tracking events
+                        received since the last tracking event. This
+                        is our recommended, and most efficient
+                        tracking method for getting tracking for more
+                        than a few parcels. Up to 100,000 tracking
+                        events can be returned at a time through
+                        this service.
+
+                        Account code, optional except for customers
+                        supporting multiple accounts, when using
+                        the "new" tracking type attribute.
+
+                        When downloading all new tracking events,
+                        you may wish to limit results. If you specify
+                        1000, you will get back the oldest 1000
+                        events since you last downloaded new
+                        events. You can then call it again to get
+                        additional newer events. The default and
+                        maximum limit is 100000 events.
+
+Response Message
+
+Tracking response with all "new" tracking events, for all shipments. The most recent event appears first.
+
+{
+ "trackingresponse": [
+     {
+         "tracknbr": "1234567890",
+         "trackingevent": [
+            {
+
+version 2.0.28 - 27b-6                                                                                          21 of 37
+                     "code": "510",                            Online API Documentation
+                     "description": "Parcel Delivered",
+                     "eventdate": "2019-04-03T10:20",                                             22 of 37
+                     "city": "New York, NY",
+                     "country": "US"
+                  },
+                  {
+                     "code": "400",
+                     "description": "Cleared Customs",
+                     "eventdate": "2019-04-02T09:28",
+                     "city": "Buffalo, NY",
+                     "country": "US"
+                  },
+                  {
+                     "code": "300",
+                     "description": "Shipment Departed",
+                     "eventdate": "2019-04-01T13:28",
+                     "city": "Mississauga",
+                     "country": "CA"
+                  },
+                  {
+                     "code": "200",
+                     "description": "Shipment Scanned",
+                     "eventdate": "2019-04-01T12:28",
+                     "city": "Mississauga",
+                     "country": "CA"
+                  },
+                  {
+                     "code": "100",
+                     "description": "Shipment Data Received",
+                     "eventdate": "2019-04-01T09:28",
+                     "city": "Toronto",
+                     "country": "CA"
+                  }
+              ]
+          },
+          {
+              "tracknbr": "8675309",
+              "trackingevent": [
+                  {
+                     "code": "200",
+                     "description": "Shipment Scanned",
+                     "eventdate": "2019-04-01T12:28",
+                     "city": "Mississauga",
+                     "country": "CA"
+                  },
+                  {
+                     "code": "100",
+                     "description": "Shipment Data Received",
+                     "eventdate": "2019-04-01T09:28",
+
+version 2.0.28 - 27b-6
+                     "city": "Toronto",                                           Online API Documentation
+                     "country": "CA"
+                  }                                                                                                  23 of 37
+              ]
+          }
+       ]
+     }
+
+    Tracking response for a single shipment, the most recent event appears first
+
+     {
+       "trackingresponse": [
+          {
+              "tracknbr": "1234567890",
+              "trackingevent": [
+                  {
+                     "code": "510",
+                     "description": "Parcel Delivered",
+                     "eventdate": "2019-04-03T10:20",
+                     "city": "New York, NY",
+                     "country": "US"
+                  },
+                  {
+                     "code": "400",
+                     "description": "Cleared Customs",
+                     "eventdate": "2019-04-02T09:28",
+                     "city": "Buffalo, NY",
+                     "country": "US"
+                  },
+                  {
+                     "code": "300",
+                     "description": "Shipment Departed",
+                     "eventdate": "2019-04-01T13:28",
+                     "city": "Mississauga",
+                     "country": "CA"
+                  },
+                  {
+                     "code": "200",
+                     "description": "Shipment Scanned",
+                     "eventdate": "2019-04-01T12:28",
+                     "city": "Mississauga",
+                     "country": "CA"
+                  },
+                  {
+                     "code": "100",
+                     "description": "Shipment Data Received",
+                     "eventdate": "2019-04-01T09:28",
+                     "city": "Toronto",
+                     "country": "CA"
+                  }
+
+version 2.0.28 - 27b-6
+                        Online API Documentation
+
+         ]
+     },
+     {
+
+         "tracknbr": "8675309",
+         "trackingevent": [
+
+            {
+                "code": "200",
+                "description": "Shipment Scanned",
+                "eventdate": "2019-04-01T12:28",
+                "city": "Mississauga",
+                "country": "CA"
+
+            },
+            {
+
+                "code": "100",
+                "description": "Shipment Data Received",
+                "eventdate": "2019-04-01T09:28",
+                "city": "Toronto",
+                "country": "CA"
+            }
+         ]
+     }
+ ]
+}
+
+Tracking response with all "new" tracking events, for all shipments. The most recent event appears first.
+
+<xml>
+ <trackingresponse tracknbr="1234567890">
+     <trackingevent code="510" description="Parcel Delivered" eventdate="2019-04-03T10:20"
+
+city="New York, NY" country="US" />
+     <trackingevent code="400" description="Cleared Customs" eventdate="2019-04-02T09:28"
+
+city="Buffalo, NY" country="US" />
+     <trackingevent code="300" description="Shipment Departed" eventdate="2019-04-01T13:28"
+
+city="Mississauga" country="CA" />
+     <trackingevent code="200" description="Shipment Scanned" eventdate="2019-04-01T12:28"
+
+city="Mississauga" country="CA" />
+     <trackingevent code="100" description="Shipment Data Received" eventdate="2019-04-01T09:28"
+
+city="Toronto" country="CA" />
+ </trackingresponse>
+ <trackingresponse tracknbr="8675309">
+     <trackingevent code="200" description="Shipment Scanned" eventdate="2019-04-01T12:28"
+
+city="Mississauga" country="CA" />
+     <trackingevent code="100" description="Shipment Data Received" eventdate="2019-04-01T09:28"
+
+city="Toronto" country="CA" />
+ </trackingresponse>
+
+</xml>
+
+Tracking response for a single shipment, the most recent event appears first
+
+<xml>
+
+version 2.0.28 - 27b-6                                                                                     24 of 37
+                                                                             Online API Documentation
+
+  <trackingresponse note="limited to 60 calls / minute" tracknbr="1234567890">
+     <trackingevent code="510" description="Parcel Delivered" eventdate="2019-04-03T10:20"
+
+city="New York, NY" country="US" />
+     <trackingevent code="400" description="Cleared Customs" eventdate="2019-04-02T09:28"
+
+city="Buffalo, NY" country="US" />
+     <trackingevent code="300" description="Shipment Departed" eventdate="2019-04-01T13:28"
+
+city="Mississauga" country="CA" />
+     <trackingevent code="200" description="Shipment Scanned" eventdate="2019-04-01T12:28"
+
+city="Mississauga" country="CA" />
+     <trackingevent code="100" description="Shipment Data Received" eventdate="2019-04-01T09:28"
+
+city="Toronto" country="CA" />
+  </trackingresponse>
+
+</xml>
+
+trackingresponse
+
+Tracking data for the specified tracking request. The tracking number can be either the reference number sent with
+your initial shipment request, or the carrier tracking number that is returned from the create shipment response.
+
+          Name                       Description                    Type     Optional Sample Value
+tracknbr                                                          Text (50)                 1234567890
+                Tracking number for the shipment being
+reference       tracked. For white label services, this will be   Text ()
+                the carrier label tracking nubmer once
+                overlabelled by Wizmo.
+
+                The customer reference provided when
+                creating the shipment
+
+  Rate Service                                                                                                      25 of 37
+
+    The shipment sevice is used to provide a rate for a shipment
+
+   Request Message
+
+    Sample rating request
+
+     {
+       "rateshipment": {
+          "service": "canadaexpeditedpostal",
+          "account": "ABC",
+          "weight": "1",
+          "uom": "kg",
+          "iso": "CA",
+          "province": "ON",
+          "postal": "L4B0C1",
+          "shipperiso": "CA",
+          "shipperprovince": "ON",
+          "shipperpostal": "M5B1G7"
+       }
+
+     }
+
+version 2.0.28 - 27b-6
+                                                                                               Online API Documentation
+
+Sample rating request
+
+<xml>
+  <rateshipment service="canadaexpeditedpostal" account="ABC" weight="1" uom="kg" iso="CA"
+
+province="ON" postal="L4B0C1" shipperiso="CA" shipperprovince="ON" shipperpostal="M5B1G7" />
+</xml>
+
+rateshipment
+
+Wizmo Rating API                             Description                    Type     Optional      Sample Value
+           Name         Account code, optional except for customers       Text (30)  Optional  ABC
+                        supporting multiple accounts                                 Optional  canadaexpeditedpos
+ account                See reference values for "apiservice"             Text (50)            tal
+                                                                                     Optional  1.12
+ service                Total weight of the shipment                      Decimal    Optional  L4B0C1
+                                                                          (4)        Optional  CA
+ weight                 Postal code of consignee                          Text (20)  Optional  M5B1G7
+                        Country ISO 3166 Alpha 2 letter country           Text (2)   Optional  CA
+ postal                 code of consignee                                            Optional  ON
+ iso                    Postal code of shipper                            Text (20)  Optional  Toronto
+                        Country ISO 3166 Alpha 2 letter country           Text (2)             KG
+ shipperpostal          code of shipper                                              Optional
+ shipperiso             Province of consignee                             Text (50)  Optional  1
+                        City of consignee                                 Text (50)  Optional
+ province               Unit of measure (LB or KG. KG by default)         Text (2)   Optional  Toronto
+ city                   Province of shipper                               Text (50)  Optional
+ uom                    -                                                 Text (20)  Optional
+ shipperprovince        -                                                 Text (50)  Optional
+ returnpostal           -                                                 Text (2)
+ returnprovince         Providing this attribute will provide a rate for  boolean
+ returniso              the return label. This will be for the return
+ return                 trip FROM the consignee address TO the            boolean
+                        shipper or return address.                        boolean
+ signature              Indicates is a signature is required.
+ holdforpickup          Keep shipment at post office for pickup(if        Decimal
+                        supported by carrier)                             (2)
+ length                 Length of the shipment                            Decimal
+                                                                          (2)
+ width                  Width of the shipment                             Decimal
+                                                                          (2)
+ height                 Height of the shipment                            Text (2)
+
+ dimunit                Dimension Unit (IN = inches, CM =                 Text ()
+                        Centimeters) Defaults to CM if not specified
+ shippercity            City of the shipper
+
+version 2.0.28 - 27b-6                                                                         26 of 37
+                                                         Online API Documentation
+
+Response Message
+
+Sample shipment response with base64 encoded ZPL label.
+
+{
+     "rateshipmentresponse": {
+             "currency": "CAD",
+             "subtotal": 11.38,
+             "tax": 1.48,
+             "rate": 12.86
+     }
+
+}
+
+Sample shipment response with base64 encoded ZPL label.
+
+<xml>
+  <rateshipmentresponse rate="7.49" currency="CAD" />
+
+</xml>
+
+Pallet Service
+
+The pallet service is used by very high volume customers, and offers an additional bundling and tracking layer for
+shipments. Call it with all shipments assigned to an individual pallet.
+
+Request Message
+
+Sample create pallet request
+
+{
+ "pallet": {
+     "reference": "testP123",
+     "labelformat": "PDF",
+     "shipment": [
+         {
+            "tracknbr": "T-1234"
+         },
+         {
+            "tracknbr": "T-2345"
+         }
+     ]
+ }
+
+}
+
+Sample create pallet request
+
+     <xml>                                                                                                          27 of 37
+       <pallet reference="testP123" labelformat="PDF">
+          <shipment tracknbr="T-1234" />
+          <shipment tracknbr="T-2345" />
+
+version 2.0.28 - 27b-6
+                                                                                    Online API Documentation
+
+  </pallet>
+</xml>
+
+pallet
+
+Used to create pallet for the specified shipments.
+
+             Name                            Description         Type     Optional  Sample Value
+   reference            Optional pallet reference #            Text ()    Optional
+   labelformat          PDF,ZPL or PNG                         Text ()    Optional
+
+shipment                                     Description         Type     Optional  Sample Value
+                        Tracking # of the parcel               Text ()
+            Name
+  tracknbr
+
+Response Message
+
+Sample create pallet response with label.
+
+{
+ "palletresponse": {
+     "reference": "testP123",
+     "tracknbr": "3mjzxQI0z02qdAWg968pnA",
+     "label": "JVBERi0xLjQKJdP0zOEKMSAwIG9iago8PAovQ3JlYXRpb25EYX...Value Truncated"
+ }
+
+}
+
+Sample create pallet response with label.
+
+<xml>
+  <palletresponse reference="testP123" tracknbr="3mjzxQI0z02qdAWg968pnA"
+
+label="JVBERi0xLjQKJdP0zOEKMSAwIG9iago8PAovQ3JlYXRpb25EYX...Value Truncated" />
+</xml>
+
+palletresponse
+
+-
+
+          Name             Description                           Type     Optional      Sample Value
+                                                               base64
+   label                -                                                           Label content here
+                                                                                    ...Base 64 File
+                                                                                    Content
+
+   error                                     Description         Type     Optional Sample Value
+                        Code value of the error                int                       100
+                Name    Text description of the error message                            Invalid XML
+      code                                                     Text
+      description       Error context information              (500)      Optional Error on line 1
+
+      context                                                  Text (50)
+
+version 2.0.28 - 27b-6                                                                                  28 of 37
+                                                                                            Online API Documentation
+
+Cancel Pallet Service
+
+The cancel pallet service allows customers to cancel a pallet previously created with the create pallet service.
+
+Request Message
+
+Sample cancel pallet request.
+
+{
+ "cancelpallet": {
+     "tracknbr": "T-1234"
+ }
+
+}
+
+Sample cancel pallet request.
+
+<xml>
+  <cancelpallet tracknbr="T-1234" />
+
+</xml>
+
+cancelpallet
+
+-
+
+             Name                            Description                 Type     Optional      Sample Value
+   account                                                             Text ()    Optional  1234567890
+                        Account code, optional except for customers
+   tracknbr             supporting multiple accounts                   Text (50)
+
+                        Tracking number, assigned to the pallet.
+                        This value is returned as the tracknbr in the
+                        create pallet response.
+
+Response Message
+
+Sample cancel pallet response.
+
+{
+ "cancelpalletresponse": {
+     "tracknbr": "1234567890",
+     "status": "Success"
+ }
+
+}
+
+Sample cancel pallet response.
+
+<xml>
+  <cancelpalletresponse tracknbr="1234567890" status="Success" />
+
+</xml>
+
+cancelpalletresponse
+
+version 2.0.28 - 27b-6                                                                                            29 of 37
+                                                                                            Online API Documentation
+
+-                                            Description                 Type     Optional      Sample Value
+                        Tracking number assigned to the pallet         Text (50)            1234567890
+           Name                                                        Text (10)            Success
+ tracknbr               "Success", if the cancellation was sucessful,
+ status                 otherwise see the error element.
+
+Reference Values
+
+The following values are used in the API calls.
+
+apiservice
+
+The following service codes are available in the API
+
+Value                                                  Description
+
+amazon_ground_us Amazon Ground US Max KG:68.03 Origin Country:US Destination Country:US
+
+asendia_canada_dd Broad Reach US to CA Origin Country:US Destination Country:CA
+p
+
+asendia_canada_dd Broad Reach Canada Express Origin Country:CA Destination Country:CA
+p_exp
+
+asendia_canada_intr Broad Reach Canada Domestic Origin Country:CA Destination Country:CA
+a_ddp
+
+asendia_southbound Asendia Southbound Origin Country:US Destination Country:CA
+
+asendiaperpiece         Asendia Per Piece Line Haul Max KG:19.96
+
+bpminternational        Wizmo Asendia Untracked Mail Max KG:28 Origin Country:US Destination Country:INT
+
+brcpc_ground_1          CPC Ground Zone1 Max KG:150
+
+brcpc_ground_2          CPC Ground Zone2 Max KG:150
+
+brcpc_ground_3          CPC Ground Zone3 Max KG:150
+
+brcpc_ground_4          CPC Ground Zone4 Max KG:150
+
+brcpr_ground_1          CPR Ground Zone1 Max KG:150
+
+brcpr_ground_2          CPR Ground Zone2 Max KG:150
+
+brcpr_ground_3          CPR Ground Zone3 Max KG:150
+
+brcpr_ground_4          CPR Ground Zone4 Max KG:150
+
+brfop_air_1             BRFOP Air Zone1 Max KG:150
+
+brfop_air_2             BRFOP Air Zone2 Max KG:150
+
+brfop_air_3             BRFOP Air Zone3 Max KG:150
+
+brfop_air_4             BRFOP Air Zone4 Max KG:150
+
+brfop_ground_1          BRFOP Ground Zone1 Max KG:150
+
+brfop_ground_2          BRFOP Ground Zone2 Max KG:150
+
+brfop_ground_3          BRFOP Ground Zone3 Max KG:150
+
+brfop_ground_4          BRFOP Ground Zone4 Max KG:150
+
+brint_air_1             INT Air Zone1 Max KG:150
+
+brint_air_2             INT Air Zone2 Max KG:150
+
+version 2.0.28 - 27b-6                                                                                        30 of 37
+                                                                        Online API Documentation
+
+          Value                                            Description
+brint_air_4
+                        INT Air Zone4 Max KG:150
+
+brint_ground_1          INT Ground Zone1 Max KG:150
+
+brint_ground_2          INT Ground Zone2 Max KG:150
+
+brint_ground_3          INT Ground Zone3 Max KG:150
+
+brint_ground_4          INT Ground Zone4 Max KG:150
+
+brmet_ground_1          MET Ground Zone1 Max KG:150
+
+brmet_ground_2          MET Ground Zone2 Max KG:150
+
+brmet_ground_3          MET Ground Zone3 Max KG:150
+
+brmet_ground_4e MET Ground Zone4e Max KG:150
+
+brmet_ground_4w MET Ground Zone4w Max KG:150
+
+broadreach_linehaul BroadReach Linehaul Max KG:150
+
+brprc_ground_3          Precision Ground Zone3 Max KG:150
+
+brprc_ground_4          Precision Ground Zone4 Max KG:150
+
+bruni_air_1             UniUni Air Zone1 Max KG:150
+
+bruni_air_2             UniUni Air Zone2 Max KG:150
+
+bruni_air_4             UniUni Air Zone4 Max KG:150
+
+bruni_ground_1          UniUni Ground Zone1 Max KG:150
+
+bruni_ground_2          UniUni Ground Zone2 Max KG:150
+
+bruni_ground_3          UniUni Ground Zone3 Max KG:150
+
+bruni_ground_4          UniUni Ground Zone4 Max KG:150
+
+brups_ground_2          UPS Ground Zone2 Max KG:150
+
+brups_ground_4          UPS Ground Zone4 Max KG:150
+
+brxpr_air_1             Xpresspost Air Zone1 Max KG:150
+
+brxpr_air_2             Xpresspost Air Zone2 Max KG:150
+
+brxpr_air_3             Xpresspost Air Zone3 Max KG:150
+
+brxpr_air_4             Xpresspost Air Zone4 Max KG:150
+
+brxpr_ground_1          Xpresspost Ground Zone1 Max KG:150
+
+brxpr_ground_2          Xpresspost Ground Zone2 Max KG:150
+
+brxpr_ground_3          Xpresspost Ground Zone3 Max KG:150
+
+brxpr_ground_4          Xpresspost Ground Zone4 Max KG:150
+
+canadaexpeditedpos Wizmo Canada Postal Expedited Max KG:30 Origin Country:CA Destination Country:CA
+tal
+
+canadaexpeditedpos Wizmo Canada Postal (US to CA) Max KG:30 Origin Country:CA Destination Country:CA
+talnorthbound
+
+canadaliveexpresspo Wizmo Canada Postal Expresspost Max KG:30 Origin Country:CA Destination Country:CA
+stal
+
+canadazoneskipexpr Wizmo Canada Zone Skip Max KG:30 Origin Country:CA Destination Country:CA
+ess
+
+canpar_ground_ca Canpar Ground CA Max KG:68.04 Origin Country:CA Destination Country:CA
+
+clearjet_express
+
+version 2.0.28 - 27b-6                                                                                  31 of 37
+                                                                                      Online API Documentation
+
+       Value                                              Description
+
+cp_expeditedparcel_ Canada Post Expedited Parcel US Max KG:49.99 Origin Country:CA Destination
+
+us                      Country:US
+
+cp_trackedpacket_u Canada Post Tracked Packet US Max KG:2 Origin Country:CA Destination Country:US
+s
+
+CPYUL                   Wizmo CP YUL Max KG:30 Origin Country:CA Destination Country:CA
+
+DHLEXP                  DHL SMARTMAIL PARCEL PLUS EXPEDITED Max KG:11.34 Origin Country:US
+                        Destination Country:US
+
+DHLEXPMAX               DHL SMARTMAIL PARCEL EXPEDITED MAX Max KG:11.34 Origin Country:US
+                        Destination Country:US
+
+dhlexpuslinehaul        DHL Exp US Linehaul Max KG:68.04
+
+DHLGROUND               DHL SMARTMAIL PARCEL PLUS GROUND Max KG:11.34 Origin Country:US Destination
+                        Country:US
+
+DHLINTDIRECT            DHL PARCEL INTERNATIONAL DIRECT Max KG:19.96 Origin Country:US Destination
+                        Country:INT
+
+DHLINTDIRECT_DD DHL PARCEL INTERNATIONAL DIRECT DDP Max KG:19.96 Origin Country:US
+
+P                       Destination Country:INT
+
+dhlintlinehaul          DHL Int Line Haul Max KG:68.04
+
+DHLINTSTANDARD DHL PARCEL INTERNATIONAL STANDARD Max KG:19.96 Origin Country:US
+                               Destination Country:INT
+
+DHLPACKETINT            DHL PACKET INTERNATIONAL Max KG:19.96 Origin Country:US
+
+dhluslinehaul           DHL US Line Haul Max KG:68.04
+
+earthtrackedddp         Wizmo Earth Tracked � DDP Max KG:29.94 Origin Country:US Destination Country:INT
+
+earthtrackedddu         Wizmo Earth Tracked � DDU Max KG:29.94 Origin Country:US Destination Country:INT
+
+economyus               Wizmo USPS Parcel Select Max KG:18 Origin Country:US Destination Country:US
+
+economyusbpm            Wizmo USPS BPM Max KG:6.8 Origin Country:US Destination Country:US
+
+epacketddu              Wizmo USPS ePacket Max KG:2 Origin Country:US Destination Country:INT
+
+expresscourierCA        Wizmo Purolator Domestic Express Max KG:68.04 Origin Country:CA Destination
+                        Country:CA
+
+expresscourierUSIN Wizmo FedEx International Economy Max KG:68.04 Origin Country:CA
+T
+
+expresscourierUSIN Wizmo FedEx International Economy DDP Max KG:68.04 Origin Country:CA
+Tddp
+
+Fedex_2_day             Fedex 2 Day Max KG:68.03 Origin Country:CA
+
+Fedex_2_day_AM Fedex 2 Day AM Max KG:49.99 Origin Country:CA
+
+fedex_economy           Fedex Economy Max KG:68.04 Origin Country:CA
+
+fedex_express_save Fedex Express Saver Max KG:49.99 Origin Country:US Destination Country:US
+r
+
+fedex_ground            Fedex Ground Max KG:68.04 Origin Country:US
+
+fedex_ground_ca         Fedex Ground CA Max KG:49.99 Origin Country:CA Destination Country:CA
+
+fedex_ground_us         Fedex Ground US Max KG:49.99 Origin Country:US Destination Country:US
+
+fedex_home_deliver Fedex Ground Home Delivery Max KG:68.04 Origin Country:US Destination Country:US
+y
+
+fedex_international_ Fedex International Connect Plus Max KG:68.04 Origin Country:US
+connect_plus
+
+version 2.0.28 - 27b-6                                                                                    32 of 37
+                                                                                         Online API Documentation
+
+         Value                                           Description
+
+fedex_international_f fedex_international_first Max KG:68.04 Origin Country:US
+irst
+
+fedexpriority           Fedex Priority Max KG:68.04 Origin Country:CA
+
+fedexpriorityddp        Fedex Priority DDP Max KG:68.04 Origin Country:CA
+
+fedexuslinehaul         FedEx US Line Haul Destination Country:US
+
+FIRST_OVERNIGHT Fedex First Overnight Max KG:49.99 Origin Country:CA
+
+firstclasstracked       Wizmo USPS First-Class Package Service Max KG:31.7515 Origin Country:US Destination
+                        Country:US
+
+firstclassuntracked Wizmo USPS First-Class Mail Max KG:0.37 Origin Country:US Destination Country:US
+
+globalpostcanadaea GlobalPost Canada-East Origin Country:CA
+st
+
+globalpostcanadawe GlobalPost Canada-West Origin Country:CA
+st
+
+groundadvantage         Ground Advantage Max KG:31.7515 Origin Country:US Destination Country:US
+
+groundcourierCA         Wizmo Purolator Domestic Ground Max KG:68.04 Origin Country:CA Destination
+                        Country:CA
+
+groundcourierUS         Wizmo UPS Ground (US to US) Max KG:68.04 Origin Country:US Destination Country:US
+
+IPADDU                  Wizmo USPS IPA Max KG:2 Origin Country:US Destination Country:INT
+
+LaserShip               LaserShip Max KG:18.14 Origin Country:US Destination Country:US
+
+linehaul                Wizmo CA to US Per Piece Line Haul Max KG:68.04 Origin Country:CA
+
+lowcost
+
+lowcost_express
+
+lowpostage
+
+metro_express           Metro Express Max KG:150 Origin Country:CA Destination Country:CA
+
+palletlinehaul          Wizmo CA to US Pallet Line Haul
+
+parcelselect            Wizmo - PARCLL - Parcel Select Origin Country:US Destination Country:US
+
+pmiddu                  Wizmo USPS PMI Max KG:29.93 Origin Country:US Destination Country:INT
+
+postnl_gateway_par PostNL Gateway Parcel Origin Country:CA
+cel
+
+postnl_packet_plus Postnl Packet Plus Origin Country:CA
+
+postnl_packet_track PostNL Packet Tracked Max KG:2 Origin Country:CA
+ed
+
+postnl_packet_untra Postnl Packet Untracked Origin Country:CA
+cked
+
+PRIORITY_OVERNI Fedex Priority Overnight Max KG:49.99 Origin Country:CA
+GHT
+
+prioritymail            Wizmo USPS Priority Mail Max KG:31.7515 Origin Country:US Destination Country:US
+
+returnlabelonly         Wizmo Return Label
+
+sk_express              SmartKargo Express Max KG:31.75 Origin Country:US Destination Country:US
+
+sk_postal               SmartKargo Postal Max KG:31.75 Origin Country:US Destination Country:US
+
+sk_priority             SmartKargo Priority Max KG:6.7993 Origin Country:US Destination Country:US
+
+sk_standard             SmartKargo Standard Max KG:4.5359 Origin Country:US Destination Country:US
+
+version 2.0.28 - 27b-6                                                                                       33 of 37
+                                                                                          Online API Documentation
+
+          Value                                                              Description
+                        Fedex Standard Overnight Max KG:68.03 Origin Country:CA
+STANDARD_OVER
+NIGHT
+
+uniuni_ground_us UniUni Ground Us Max KG:27.21 Origin Country:US Destination Country:US
+
+uniuniyul               UniUni YUL Max KG:27.21 Origin Country:CA Destination Country:CA
+
+uniuniyvr               UniUni YVR Max KG:27.21 Origin Country:CA Destination Country:CA
+
+uniuniyyz               UniUni YYZ Max KG:27.21 Origin Country:CA Destination Country:CA
+
+ups_expedited_ca UPS Expedited Canada Max KG:68 Origin Country:CA Destination Country:US
+
+ups_express_ca          UPS Express Saver Canada Max KG:68 Origin Country:CA Destination Country:CA
+
+ups_ground_ca           UPS Ground Canada Max KG:68 Origin Country:CA Destination Country:US
+
+ups_ground_saver UPS Ground Saver
+
+ups_int_expedited UPS International Expedited Max KG:68.04 Origin Country:CA Destination Country:INT
+
+ups_int_expedited_d UPS International Expedited DDU Max KG:68.04 Origin Country:CA Destination
+
+du                      Country:INT
+
+ups_int_express         UPS International Express Max KG:68.04 Origin Country:US Destination Country:INT
+
+ups_int_express_dd UPS International Express DDU Max KG:68.04 Origin Country:US Destination Country:INT
+u
+
+ups_int_express_plu UPS International Express Plus Max KG:68.04 Origin Country:US Destination Country:INT
+s
+
+ups_int_express_plu UPS International Express Plus DDU Max KG:68.04 Origin Country:US Destination
+
+s_ddu                   Country:INT
+
+ups_int_saver           UPS International Saver Max KG:68.04 Origin Country:CA
+
+ups_int_saver_ddu UPS International Saver DDU Max KG:68.04 Origin Country:CA
+
+ups_int_standard        UPS International Standard Max KG:68.04 Origin Country:US
+
+ups_saver_ca            UPS Saver Canada Max KG:68 Origin Country:CA Destination Country:US
+
+ups_standard_ca         UPS Standard Canada Max KG:68 Origin Country:CA Destination Country:US
+
+UPSlinehaul             UPS Line Haul
+
+upsmi_bpmflats          UPS Mail Innovations BPM Flats Max KG:0.453592 Origin Country:US Destination
+                        Country:US
+
+upsmi_bpmparcels UPS Mail Innovations BPM Parcels Max KG:6.8 Origin Country:US Destination Country:US
+
+upsmi_parcelselect UPS Mail Innovations Parcel Select Max KG:6.8 Origin Country:US Destination Country:US
+
+upsmi_priority          UPS Mail Innovations Priority Max KG:1.99 Origin Country:US Destination Country:US
+
+upsnextdayaircomm UPS NextDayAir Commercial Max KG:68 Origin Country:US Destination Country:US
+ercial
+
+upsnextdayairsaver UPS NextDayAirSaver Max KG:68 Origin Country:US Destination Country:US
+
+upssurepost             UPS SurePost Max KG:31.75 Origin Country:US Destination Country:US
+
+upsthreedayselect UPS 3Day Select Commercial Max KG:68 Origin Country:US Destination Country:US
+
+upstwodayair            UPS 2ndDayAir Max KG:68 Origin Country:US Destination Country:US
+
+upstwodayaircomme UPS 2ndDayAir Commercial Max KG:68 Origin Country:US Destination Country:US
+rcial
+
+uspsgroundadvantag USPS Ground Advantage Max KG:31.7515 Origin Country:US Destination Country:US
+e
+
+uspsparcelselect        USPS Parcel Select Max KG:31.75 Origin Country:US Destination Country:US
+
+USPSUSLettermail USPS US Lettermail Max KG:0.453592 Origin Country:US Destination Country:US
+
+version 2.0.28 - 27b-6                                                                                      34 of 37
+                                                                                          Online API Documentation
+
+          Value                                                              Description
+USPSUSLinehaul          USPS US Linehaul Destination Country:US
+
+WGPPDDP                 Wizmo ePost DDP Max KG:29.94 Origin Country:US Destination Country:INT
+
+WGPPDDU                 Wizmo ePost DDU Max KG:29.94 Origin Country:US Destination Country:INT
+
+Wizmo DHL Parcel DHL SMARTMAIL PARCEL PLUS EXPEDITED Max KG:11.34 Origin Country:US
+
+Plus Exp                Destination Country:US
+
+Wizmo DHL Parcel DHL SMARTMAIL PARCEL PLUS GROUND Max KG:11.34 Origin Country:US Destination
+
+Plus Grd                Country:US
+
+wizmocalettermail Wizmo Canada Lettermail Max KG:0.5 Origin Country:CA Destination Country:CA
+
+wizmofedexsmartpos Wizmo Fedex SmartPost Origin Country:US Destination Country:US
+t
+
+wizmointernationalful Wizmo Asendia Fully Tracked Packet Max KG:2 Origin Country:CA Destination Country:US
+lytrackedddu
+
+wizmointernationalful Wizmo Asendia Fully Tracked Heavy Parcel Max KG:19.96 Origin Country:CA Destination
+lytrackedparcelddu Country:US
+
+wizmointernationalpa Wizmo Asendia Partially Tracked Packet Max KG:2 Origin Country:US Destination
+
+rtiallytrackedddu       Country:INT
+
+wizmointlettermail Wizmo Asendia Untracked Mail Max KG:29.94 Origin Country:US Destination Country:INT
+
+wizmouslettermail Wizmo US Lettermail Flats Max KG:0.369 Origin Country:US Destination Country:US
+
+wz_future_ca_one WZ Future CA Service One Max KG:68 Origin Country:CA Destination Country:CA
+
+wz_future_ca_three WZ Future CA Service Three Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_ca_two WZ Future CA Service Two Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_int_one WZ Future INT Service One Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_int_three WZ Future INT Service Three Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_int_two WZ Future INT Service Two Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_us_one WZ Future US Service One Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_us_three WZ Future US Service Three Max KG:68 Origin Country:US Destination Country:US
+
+wz_future_us_two WZ Future US Service Two Max KG:68 Origin Country:US Destination Country:US
+
+labelformat
+
+Specify the label format, if not specified, PDF is used.
+
+     Value                                                Description
+
+base64ZPL               base64 ZPL Label
+
+PDF                     Adobe Portable Document Format (PDF)
+
+PNG                     PNG Label
+
+ZPL                     ZPL 2 Zebra Printing Language
+
+returnservice
+
+The following service codes are available in the API for return labels
+
+     Value                                                Description
+
+canadazoneskipexpr Wizmo Canada Zone Skip Max KG:30 Origin Country:CA Destination Country:CA
+ess
+
+version 2.0.28 - 27b-6                                                                                      35 of 37
+                                                                                 Online API Documentation
+
+       Value                                                        Description
+
+canadaexpeditedpos Wizmo Canada Postal Expedited Max KG:30 Origin Country:CA Destination Country:CA
+tal
+
+canadaliveexpresspo Wizmo Canada Postal Expresspost Max KG:30 Origin Country:CA Destination Country:CA
+stal
+
+CPYUL                   Wizmo CP YUL Max KG:30 Origin Country:CA Destination Country:CA
+
+firstclasstracked       Wizmo USPS First-Class Package Service Max KG:31.7515 Origin Country:US Destination
+                        Country:US
+
+prioritymail            Wizmo USPS Priority Mail Max KG:31.7515 Origin Country:US Destination Country:US
+
+trackingcode
+
+Values for Wizmo Tracking Events
+
+       Value                                                        Description
+
+10                      Shipment Data Received
+
+20                      Manifest Data Received
+
+30                      Label Printed
+
+40                      Cancelled
+
+105                     Parcel on Route to Terminal
+
+115                     Parcel Arrived in Terminal
+
+120                     Parcel Scanned in Terminal
+
+130                     Parcel Routing Complete
+
+140                     Parcel Departed Terminal
+
+200                     Arrived for Customs Clearance
+
+201                     Arrived in Destination Country
+
+210                     Customs Hold
+
+220                     Customs Cleared
+
+300                     In Transit
+
+301                     In Transit with carrier
+
+302                     In Transit at carrier destination facility
+
+303                     In Transit at Post office
+
+305                     Data received by Carrier
+
+306                     Data updated
+
+307                     Arrived at Partner Terminal
+
+310                     In Transit Delay
+
+320                     Carrier Handover
+
+325                     Delivery scheduled for next day
+
+326                     Awaiting Delivery
+
+327                     Redelivery Scheduled
+
+328                     Reminder to reschedule delivery
+
+330                     Delivery Preference Updated
+
+500                     Parcel Out For Delivery
+
+version 2.0.28 - 27b-6                                                                                       36 of 37
+                                                                                   Online API Documentation
+
+          Value                                               Description
+510
+520                     Parcel Delivered
+530                     Attempted Delivery
+540                     Awaiting Collection at Post Office
+600                     Unable to deliver - address problems
+610                     Parcel Damaged
+620                     Parcel Returned
+                        Parcel Refused by Consignee
+
+Error Code List
+
+This API will output a defined list of error codes.
+
+     � The current defined list of error codes and their associated descriptions appear on this list.
+
+Number                                               Description
+
+401     XML Schema Validation Error
+
+106     An error occured creating the manifest
+
+105     No shipment with that tracking number can be found.
+
+200     No parcels are pending.
+
+103     Invalid Shipment
+
+107     No new tracking events have been found for the specified account
+
+104     An invalid customer account has been provided.
+
+999     An unexpected error has occurred, the API support team has been notified.
+
+127     No routing found for this shipment
+
+301     Unable to create a return label
+
+102     The weight provided is invalid.
+
+108     Unable to determine a rate for the shipment
+
+105     Country name is invalid.
+
+101     A duplicate reference number has been provided. Each shipment must have a unique reference for 180
+
+        days.
+
+888     The API is currently unavailable.
+
+400     Invalid XML format, the XML document cannot be parsed.
+
+version 2.0.28 - 27b-6                                                                                      37 of 37
+

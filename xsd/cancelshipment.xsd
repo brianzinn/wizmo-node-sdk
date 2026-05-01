@@ -1,0 +1,44 @@
+<xs:schema elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="xml">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="cancelshipment" minOccurs="1" maxOccurs="20">
+          <xs:complexType>
+            <xs:attribute name="tracknbr" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="50" />
+                  <xs:minLength value="1" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="account" type="xs:string" />
+          </xs:complexType>
+        </xs:element>
+        <xs:sequence>
+          <xs:element name="error" minOccurs="0" maxOccurs="unbounded">
+            <xs:complexType>
+              <xs:attribute name="code" use="required" type="xs:string" />
+              <xs:attribute name="description" use="required">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                    <xs:minLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+              <xs:attribute name="context">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:sequence>
+      <xs:anyAttribute />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

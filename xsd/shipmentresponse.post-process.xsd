@@ -1,0 +1,75 @@
+
+<xs:schema elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="xml">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="shipmentresponse" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="error" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType></xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="tracknbr" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="30"></xs:maxLength>
+                  <xs:minLength value="1"></xs:minLength>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="labelformat">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="3"></xs:maxLength>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="label" use="required" type="xs:string"></xs:attribute>
+            <xs:attribute name="returntracknbr" type="xs:string"></xs:attribute>
+            <xs:attribute name="returnlabel" type="xs:string"></xs:attribute>
+            <xs:attribute name="service" type="xs:string"></xs:attribute>
+            <xs:attribute name="carrier">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="50"></xs:maxLength>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="url" type="xs:string"></xs:attribute>
+            <xs:attribute name="shipmentgroupitemreference">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="50"></xs:maxLength>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        <xs:sequence>
+          <xs:element name="error" minOccurs="0" maxOccurs="unbounded">
+            <xs:complexType>
+              <xs:attribute name="code" use="required" type="xs:string"></xs:attribute>
+              <xs:attribute name="description" use="required">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500"></xs:maxLength>
+                    <xs:minLength value="1"></xs:minLength>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+              <xs:attribute name="context">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50"></xs:maxLength>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:sequence>
+      <xs:anyAttribute></xs:anyAttribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

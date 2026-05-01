@@ -1,0 +1,1168 @@
+<xs:schema elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="xml">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="shipment" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="shipper" minOccurs="1" maxOccurs="1">
+                <xs:complexType>
+                  <xs:attribute name="name" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="attention">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr1" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr2">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr3">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="city" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="state">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="country" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="postal" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="phone">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="email">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="consignee" minOccurs="1" maxOccurs="1">
+                <xs:complexType>
+                  <xs:attribute name="name" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="attention">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr1" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr2">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr3">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="city" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="state">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="country" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="postal" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="phone">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="email">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="return" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                  <xs:attribute name="name" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="attention">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr1" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr2">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="addr3">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="city" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="state">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="country" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="postal" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="phone">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="email">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="item" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="itemcode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="description" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="500" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="qty" use="required" type="xs:string" />
+                  <xs:attribute name="unit" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="25" />
+                        <xs:minLength value="1" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="value" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:decimal">
+                        <xs:fractionDigits value="5" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="hscode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="sku">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="origin">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="exportreason">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="15" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="itemweight">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="itemweight_uom">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+
+                  <!-- NEW OPTIONAL FIELDS -->
+                  <xs:attribute name="item_manufacturer_mid">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_name">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_addr1">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_addr2">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_city">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_state">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_postal_code">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_country">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="2" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="item_manufacturer_contact">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="cusma">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <!-- END NEW OPTIONAL FIELDS -->
+
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="service" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="asendiaperpiece">
+                    <!--Asendia Per Piece Line Haul Max KG:19.96-->
+                  </xs:enumeration>
+                  <xs:enumeration value="bpminternational">
+                    <!--Wizmo Asendia Untracked Mail Max KG:28 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="canadaexpeditedpostal">
+                    <!--Wizmo Canada Postal Expedited Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="canadaexpeditedpostalnorthbound">
+                    <!--Wizmo Canada Postal (US to CA) Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="canadaliveexpresspostal">
+                    <!--Wizmo Canada Postal Expresspost Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="canadazoneskipexpress">
+                    <!--Wizmo Canada Zone Skip Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLEXP">
+                    <!--DHL SMARTMAIL PARCEL PLUS EXPEDITED Max KG:11.34 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLEXPMAX">
+                    <!--DHL SMARTMAIL PARCEL EXPEDITED MAX Max KG:11.34 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLGROUND">
+                    <!--DHL SMARTMAIL PARCEL PLUS GROUND Max KG:11.34 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLINTDIRECT">
+                    <!--DHL PARCEL INTERNATIONAL DIRECT Max KG:19.96 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLINTDIRECT_DDP">
+                    <!--DHL PARCEL INTERNATIONAL DIRECT DDP Max KG:19.96 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="dhlintlinehaul">
+                    <!--DHL Int Line Haul Max KG:68.04-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLINTSTANDARD">
+                    <!--DHL PARCEL INTERNATIONAL STANDARD Max KG:19.96 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="DHLPACKETINT">
+                    <!--DHL PACKET INTERNATIONAL Max KG:19.96 Origin Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="dhluslinehaul">
+                    <!--DHL US Line Haul Max KG:68.04-->
+                  </xs:enumeration>
+				  <xs:enumeration value="dhlexpuslinehaul">
+						<!--DHL Exp US Line Haul Max KG:68.04-->
+				  </xs:enumeration>
+					<xs:enumeration value="brcpc_ground_1">
+						<!--CPC Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpc_ground_2">
+						<!--CPC Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpc_ground_3">
+						<!--CPC Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpc_ground_4">
+						<!--CPC Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpr_ground_1">
+						<!--CPR Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpr_ground_2">
+						<!--CPR Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpr_ground_3">
+						<!--CPR Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brcpr_ground_4">
+						<!--CPR Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_ground_1">
+						<!--Xpresspost Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_ground_2">
+						<!--Xpresspost Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_ground_3">
+						<!--Xpresspost Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_ground_4">
+						<!--Xpresspost Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_air_1">
+						<!--Xpresspost Air 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_air_2">
+						<!--Xpresspost Air 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_air_3">
+						<!--Xpresspost Air 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brxpr_air_4">
+						<!--Xpresspost Air 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_ground_1">
+						<!--INT Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_ground_2">
+						<!--INT Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_ground_3">
+						<!--INT Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_ground_4">
+						<!--INT Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_air_1">
+						<!--INT Air 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_air_2">
+						<!--INT Air 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brint_air_4">
+						<!--INT Air 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brmet_ground_1">
+						<!--MET Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brmet_ground_2">
+						<!--MET Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brmet_ground_3">
+						<!--MET Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brmet_ground_4e">
+						<!--MET Ground 4e Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brmet_ground_4w">
+						<!--MET Ground 4w Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_ground_1">
+						<!--UNI UNI Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_ground_2">
+						<!--UNI UNI Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_ground_3">
+						<!--UNI UNI Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_ground_4">
+						<!--UNI UNI Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_air_1">
+						<!--UNI UNI Air 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_air_2">
+						<!--UNI UNI Air 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="bruni_air_4">
+						<!--UNI UNI Air 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brups_ground_2">
+						<!--UPS Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brups_ground_4">
+						<!--UPS Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brprc_ground_3">
+						<!--Precision Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brprc_ground_4">
+						<!--Precision Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_ground_1">
+						<!--Fleet Optics Ground 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_ground_2">
+						<!--Fleet Optics Ground 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_ground_3">
+						<!--Fleet Optics Ground 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_ground_4">
+						<!--Fleet Optics Ground 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_air_1">
+						<!--Fleet Optics Air 1 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_air_2">
+						<!--Fleet Optics Air 2 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_air_3">
+						<!--Fleet Optics Air 3 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="brfop_air_4">
+						<!--Fleet Optics Air 4 Line Haul-->
+					</xs:enumeration>
+					<xs:enumeration value="earthtrackedddp">
+                    <!--Wizmo Earth Tracked © DDP Max KG:29.94 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="earthtrackedddu">
+                    <!--Wizmo Earth Tracked © DDU Max KG:29.94 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="economyus">
+                    <!--Wizmo USPS Parcel Select Max KG:18 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="economyusbpm">
+                    <!--Wizmo USPS BPM Max KG:6.8 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="epacketddu">
+                    <!--Wizmo USPS ePacket Max KG:2 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="expresscourierCA">
+                    <!--Wizmo Purolator Domestic Express Max KG:68.04 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="expresscourierUSINT">
+                    <!--Wizmo FedEx International Economy Max KG:68.04 Origin Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="expresscourierUSINTddp">
+                    <!--Wizmo FedEx International Economy DDP Max KG:68.04 Origin Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="fedexuslinehaul">
+                    <!--FedEx US Line Haul Destination Country:US-->
+                  </xs:enumeration>
+	              <xs:enumeration value="UPS_Mail_Inno_LineHaul">
+		                <!--UPS Mail Innovations Line Haul Destination Country:US-->
+	               </xs:enumeration>
+                  <xs:enumeration value="firstclasstracked">
+                    <!--Wizmo USPS First-Class Package Service Max KG:0.45 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="firstclassuntracked">
+                    <!--Wizmo USPS First-Class Mail Max KG:0.37 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="globalpostcanadaeast">
+                    <!--GlobalPost Canada-East Origin Country:CA Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="globalpostcanadawest">
+                    <!--GlobalPost Canada-West Origin Country:CA Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="groundcourierCA">
+                    <!--Wizmo Purolator Domestic Ground Max KG:68.04 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="groundcourierUS">
+                    <!--Wizmo UPS Ground (US to US) Max KG:68.04 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="IPADDU">
+                    <!--Wizmo USPS IPA Max KG:2 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="LaserShip">
+                    <!--LaserShip Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="linehaul">
+                    <!--Wizmo CA to US Per Piece Line Haul Max KG:68.04 Origin Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="lowcost">
+                    <!---->
+                  </xs:enumeration>
+				  <xs:enumeration value="lowcost_express">
+				  	<!---->
+				  </xs:enumeration>
+                  <xs:enumeration value="lowpostage">
+                    <!---->
+                  </xs:enumeration>
+                  <xs:enumeration value="palletlinehaul">
+                    <!--Wizmo CA to US Pallet Line Haul-->
+                  </xs:enumeration>
+                  <xs:enumeration value="parcelselect">
+                    <!--Wizmo - PARCLL - Parcel Select Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="pmiddu">
+                    <!--Wizmo USPS PMI Max KG:29.93 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="prioritymail">
+                    <!--Wizmo USPS Priority Mail Max KG:31.75 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+				  <xs:enumeration value="uspsgroundadvantage">
+					<!--USPS Ground Advantage Max KG:31.75 Origin Country:US Destination Country:US-->
+				  </xs:enumeration>
+				  <xs:enumeration value="uspsparcelselect">
+					<!--USPS Parcel Select Max KG:31.75 Origin Country:US Destination Country:US-->
+				  </xs:enumeration>
+                  <xs:enumeration value="returnlabelonly">
+                    <!--Wizmo Return Label-->
+                  </xs:enumeration>
+                  <xs:enumeration value="UPSlinehaul">
+                    <!--UPS Line Haul-->
+                  </xs:enumeration>
+                  <xs:enumeration value="USPSUSLettermail">
+                    <!--USPS US Lettermail Max KG:0.453592 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="USPSUSLinehaul">
+                    <!--USPS US Linehaul Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="WGPPDDP">
+                    <!--Wizmo ePost DDP Max KG:29.94 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="WGPPDDU">
+                    <!--Wizmo ePost DDU Max KG:29.94 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="Wizmo DHL Parcel Plus Exp">
+                    <!--DHL SMARTMAIL PARCEL PLUS EXPEDITED Max KG:11.34 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="Wizmo DHL Parcel Plus Grd">
+                    <!--DHL SMARTMAIL PARCEL PLUS GROUND Max KG:11.34 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmocalettermail">
+                    <!--Wizmo Canada Lettermail Max KG:0.5 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmofedexsmartpost">
+                    <!--Wizmo Fedex SmartPost Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmointernationalfullytrackedddu">
+                    <!--Wizmo Asendia Fully Tracked Packet Max KG:2 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmointernationalfullytrackedparcelddu">
+                    <!--Wizmo Asendia Fully Tracked Heavy Parcel Max KG:19.96 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmointernationalpartiallytrackedddu">
+                    <!--Wizmo Asendia Partially Tracked Packet Max KG:2 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmointlettermail">
+                    <!--Wizmo Asendia Untracked Mail Max KG:29.94 Origin Country:US Destination Country:INT-->
+                  </xs:enumeration>
+                  <xs:enumeration value="wizmouslettermail">
+                    <!--Wizmo US Lettermail Flats Max KG:0.369 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+				  <xs:enumeration value="upstwodayair">
+					<!--Wizmo UPS 2Day (US to US) Max KG:68 Origin Country:US Destination Country:US-->
+				  </xs:enumeration>
+				  <xs:enumeration value="upsnextdayairsaver">
+						<!--Wizmo UPS Nexy Day Air Saver (US to US) Max KG:68 Origin Country:US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="upsmi_priority">
+						<!--UPS Mail Innovations Priority Max KG:1.99 Origin Country:US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="upsmi_bpmflats">
+						<!--UPS Mail Innovations BPM Flats Max KG:0.45 Origin Country:US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="upsmi_bpmparcels">
+						<!--UPS Mail Innovations BPM Parcels Max KG:6.80 Origin Country:US Destination Country:US-->
+					</xs:enumeration>
+	                <xs:enumeration value="upsmi_parcelselect">
+		                <!--UPS Mail Innovations  Parcel Select Max KG:34.50 Origin Country:US Destination Country:US-->
+	                </xs:enumeration>
+					<xs:enumeration value="fedexpriority">
+						<!--Fedex International Priority Max KG:68.04 Origin Country:US Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedexpriorityddp">
+						<!--Fedex International Priority DDP Max KG:68.04 Origin Country:US Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="upssurepost">
+						<!--UPS Surepost Max KG:68.04 Origin Country:US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="uniuniyyz">
+						<!--UniUni YYZ Max KG:27.21 Origin Country:CA Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="uniuniyvr">
+						<!--UniUni YVR Max KG:27.21 Origin Country:CA Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="uniuniyyc">
+						<!--UniUni YYC Max KG:27.21 Origin Country:CA Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="flashboxyyz">
+						<!--Flashbox YYZ Max KG:27.21 Origin Country:CA Destination Country:CA-->
+					</xs:enumeration>
+	                <xs:enumeration value="groundadvantage">
+		                <!--USPS Ground Advantage (NEW): US Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="sk_express">
+		                <!--SmartKargo Express: US Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="sk_priority">
+		                <!--SmartKargo Priority: US Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="sk_postal">
+		                <!--SmartKargo Postal: US Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="sk_standard">
+		                <!--SmartKargo Standard: US Destination Country:US-->
+	                </xs:enumeration>
+					<xs:enumeration value="fedex_2day">
+						<!--FEDEX_2_DAY : CA Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_2dayam">
+						<!--FEDEX_2_DAY_AM : CA Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_firstovernight">
+						<!--FEDEX_FIRST_OVERNIGHT : CA Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_priorityovernight">
+						<!--FEDEX_PRIORITY_OVERNIGHT : CA Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_standardovernight">
+						<!--FEDEX_STANDARD_OVERNIGHT : CA Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_express_saver">
+						<!--Fedex Express Saver: US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_international_connect_plus">
+						<!--Fedex International Connect Plus: US Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_international_first">
+						<!--Fedex International First: US Destination Country:INT-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_ground">
+						<!--Fedex ground: CA Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="fedex_ground_home_delivery">
+						<!--Fedex Ground Home Delivery : US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="cp_expeditedparcel_us">
+						<!--Canada Post Expedited Parcel US : CA Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="cp_trackedpacket_us">
+						<!--Canada Post Tracked Packet US : CA Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_ground_saver">
+						<!--UPS Ground Saver : US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="amazon_ground_us">
+						<!--AMAZON_GROUND_US : US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="postnl_packet_plus">
+						<!--Postnl_Packet_Plus : INT Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="postnl_gateway_parcel">
+						<!--Postnl_Gateway_Parcel : INT Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="postnl_packet_tracked">
+						<!--Postnl_Packet_Tracked : INT Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="postnl_packet_untracked">
+						<!--Postnl_Packet_Untracked : INT Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="clearjet_express">
+						<!--Clear Jet : US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="clearjet_airskip">
+						<!--Clear Jet : US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="clearjet_ground">
+						<!--Clear Jet : US Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_expedited">
+						<!--UPS International Expedited: INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_express">
+						<!--UPS International Express: INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_express_plus">
+						<!--UPS International Express Plus: INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_saver">
+						<!--UPS International Saver: INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_standard">
+						<!--UPS International Standard: INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_expedited_ddu">
+						<!--UPS International Expedited DDU INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_express_ddu">
+						<!--UPS International Express DDU INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_express_plus_ddu">
+						<!--UPS International Express Plus DDU INT Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_int_saver_ddu">
+						<!--UPS International Saver DDU INT Destination Country:US-->
+					</xs:enumeration>
+	                <xs:enumeration value="canpar_ground_ca">
+		                <!--Canpar Ground Canada Destination Country:CA-->
+	                </xs:enumeration>
+	                <xs:enumeration value="fedex_economy">
+		                <!--Wizmo FedEx International Economy Origin Country:CA-->
+	                </xs:enumeration>
+	                <xs:enumeration value="fedex_ground_us">
+		                <!--Fedex Ground US Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="upsnextdayair_commercial">
+		                <!--UPS Next Day Air Comm Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="upstwodayair_commercial">
+		                <!--UPS 2day Air Comm Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="upsthreedayselect">
+		                <!--UPS 3 Day Select Comm Destination Country:US-->
+	                </xs:enumeration>
+	                <xs:enumeration value="asendia_southbound">
+		                <!--Asendia Southbound Destination Country:CA-->
+	                </xs:enumeration>
+	                <xs:enumeration value="fedex_ground_ca">
+		                <!--Fedex Ground CA Destination Country:CA-->
+	                </xs:enumeration>
+	                <xs:enumeration value="asendia_canada_intra_ddp">
+		                <!--Asendia CA Intra DDP Destination Country:CA-->
+	                </xs:enumeration>
+	                <xs:enumeration value="asendia_canada_ddp">
+		                <!--Asendia CA DDP Destination Country:CA-->
+	                </xs:enumeration>
+					<xs:enumeration value="asendia_canada_ddp_exp">
+						<!--Asendia CA DDP EXP Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="wz_future_ca_one">
+					</xs:enumeration>
+					<xs:enumeration value="ups_saver_ca">
+						<!--UPS Saver CA EXP Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_standard_ca">
+						<!--UPS Standard CA Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_ground_ca">
+						<!--UPS Ground CA Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_express_ca">
+						<!--UPS Express CA Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="ups_expedited_ca">
+						<!--UPS Expedited CA Destination Country:US-->
+					</xs:enumeration>
+					<xs:enumeration value="metro_express">
+						<!--metro_express Origin Country:CA Destination Country:CA-->
+					</xs:enumeration>
+					<xs:enumeration value="broadreach_linehaul">
+						<!--broadreach_linehaul-->
+					</xs:enumeration>
+					<xs:enumeration value="uniuni_ground_us">
+						<!--uniuni_ground_us Origin Country:US Destination Country:US-->
+					</xs:enumeration>
+                  <xs:maxLength value="50" />
+                  <xs:minLength value="1" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="test" type="xs:boolean" />
+            <xs:attribute name="labelformat">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="base64ZPL">
+                    <!--base64 ZPL Label-->
+                  </xs:enumeration>
+                  <xs:enumeration value="PDF">
+                    <!--Adobe Portable Document Format (PDF)-->
+                  </xs:enumeration>
+                  <xs:enumeration value="PNG">
+                    <!--PNG Label-->
+                  </xs:enumeration>
+                  <xs:enumeration value="ZPL">
+                    <!--ZPL 2 Zebra Printing Language-->
+                  </xs:enumeration>
+                  <xs:maxLength value="10" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="account">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="30" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="originterminal">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="4" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="reference" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="40" />
+                  <xs:minLength value="1" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="datetime" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="30" />
+                  <xs:minLength value="1" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="jobnumber">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="30" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="costcentre">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="50" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="value" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:decimal">
+                  <xs:fractionDigits value="4" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="currency" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="3" />
+                  <xs:minLength value="1" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="uom" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="2" />
+                  <xs:minLength value="1" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="weight" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:decimal">
+                  <xs:fractionDigits value="5" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="leaveatdoor" type="xs:boolean" />
+            <xs:attribute name="signature" type="xs:boolean" />
+            <xs:attribute name="donotdropship" type="xs:boolean" />
+            <xs:attribute name="dimunit">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="2" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="length">
+              <xs:simpleType>
+                <xs:restriction base="xs:decimal">
+                  <xs:fractionDigits value="5" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="width">
+              <xs:simpleType>
+                <xs:restriction base="xs:decimal">
+                  <xs:fractionDigits value="5" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="height">
+              <xs:simpleType>
+                <xs:restriction base="xs:decimal">
+                  <xs:fractionDigits value="5" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="insurance" type="xs:string" />
+            <xs:attribute name="insuredvalue">
+              <xs:simpleType>
+                <xs:restriction base="xs:decimal">
+                  <xs:fractionDigits value="5" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="dangerous" type="xs:boolean" />
+            <xs:attribute name="automanifestdisable" type="xs:boolean" />
+            <xs:attribute name="shipmentgroup" type="xs:boolean" />
+            <xs:attribute name="shipmentgroupitemreference" type="xs:string" />
+            <xs:attribute name="palletcount" type="xs:string" />
+            <xs:attribute name="crossdock" type="xs:boolean" />
+            <xs:attribute name="custsortcode" type="xs:string" />
+            <xs:attribute name="reference2">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="40" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="ordernumber">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="40" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="includereturn" type="xs:boolean" />
+            <xs:attribute name="returnservice">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="canadazoneskipexpress">
+                    <!--Wizmo Canada Zone Skip Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="canadaexpeditedpostal">
+                    <!--Wizmo Canada Postal Expedited Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="canadaliveexpresspostal">
+                    <!--Wizmo Canada Postal Expresspost Max KG:30 Origin Country:CA Destination Country:CA-->
+                  </xs:enumeration>
+                  <xs:enumeration value="firstclasstracked">
+                    <!--Wizmo USPS First-Class Package Service Max KG:0.45 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:enumeration value="prioritymail">
+                    <!--Wizmo USPS Priority Mail Max KG:31.75 Origin Country:US Destination Country:US-->
+                  </xs:enumeration>
+                  <xs:maxLength value="50" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="iossid">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="50" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="recipienttaxid">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:maxLength value="50" />
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="holdforpickup" type="xs:boolean" />
+            <xs:attribute name="deliverydays" type="xs:int" use="optional"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:sequence>
+          <xs:element name="error" minOccurs="0" maxOccurs="unbounded">
+            <xs:complexType>
+              <xs:attribute name="code" use="required" type="xs:string" />
+              <xs:attribute name="description" use="required">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                    <xs:minLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+              <xs:attribute name="context">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:sequence>
+      <xs:anyAttribute />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
