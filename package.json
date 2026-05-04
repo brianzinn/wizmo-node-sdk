@@ -1,6 +1,6 @@
 {
   "name": "wizmo-node-sdk",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Node SDK for the Wizmo Online Shipping API with TypeScript typings.",
   "license": "ISC",
   "author": "Brian Zinn",

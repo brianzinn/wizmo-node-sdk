@@ -77,7 +77,7 @@ export default function Wizmo(options: WizmoOptions): WizmoClient {
   async function send<T>(operation: string, payload: unknown): Promise<T> {
     const body = JSON.stringify({ [operation]: payload });
     if (debug) {
-      console.log(`[wizmo] POST ${BASE_URL} ${JSON.stringify(body)}`);
+      console.log(`[wizmo] --> POST ${BASE_URL} ${JSON.stringify(body)}`);
     }
     const response = await fetch(BASE_URL, {
       method: 'POST',
@@ -87,11 +87,24 @@ export default function Wizmo(options: WizmoOptions): WizmoClient {
       },
       body,
     });
-    const result = (await response.json()) as Record<string, unknown>;
+
+    const result = await response.json() as Record<string, unknown>;
+
+    if (debug) {
+      console.log(`[wizmo] <--      ${BASE_URL} ${JSON.stringify(result)}`);
+    }
+
     if ('error' in result) {
       return result as T;
     }
-    return result[`${operation}response`] as T;
+
+    const envelopeFieldName = `${operation}response`
+
+    if(envelopeFieldName in result) {
+      return result[envelopeFieldName] as T;
+    }
+    console.error(`Expecting ${envelopeFieldName} in response, but found only: ${Object.keys(result).join('|')}`);
+    return result as T;
   }
 
   return {
