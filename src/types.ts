@@ -22,27 +22,65 @@ export { ServiceType } from './generated/shipment/ServiceType.ts';
 export { LabelformatType } from './generated/shipment/LabelformatType.ts';
 export { ReturnserviceType } from './generated/shipment/ReturnserviceType.ts';
 
+// ---------- Call result ----------
+/**
+ * One call's outcome. `reply` is the unwrapped `<op>response`; `error` is
+ * Wizmo's complaint (a top-level `ErrorResponse`, an `error` inside `reply`, a
+ * rate's `rateerror`, or a top-level `err` sent alone). Neither is set for a
+ * reply that is not Wizmo's JSON: check `status` and `text`. Read `status`
+ * first: a 5xx is no clear answer even when it carries an `error`.
+ */
+export interface WizmoResult<T> {
+  /** HTTP status. Wizmo answers its own errors with 200. */
+  status: number;
+  /** The reply as received. */
+  text: string;
+  reply?: T;
+  /** `description (context)` of a refusal, or the `error` list joined with `; `. */
+  error?: string;
+  /**
+   * The `code` of Wizmo's error object (`error.code` in the response, at the
+   * top level or inside the reply), copied here so callers need not parse
+   * `text`. Not `999`: Wizmo's own verdict (e.g. `103`). `999`: Wizmo passed
+   * on the carrier's failure, whose reason is in `error`. Unset when Wizmo sent
+   * no error object: a `rateerror`, a lone `err` or a list.
+   */
+  code?: string;
+}
+
 // ---------- Error response ----------
 // Observed from the live API: errors come back at the top level (NOT inside the
-// matching <op>response wrapper) and always with HTTP 200. Discriminate response
-// unions with `'error' in response`.
+// matching <op>response wrapper) and always with HTTP 200, e.g.
+// {"error":{"code":"127","description":"No routing found for this shipment",
+// "context":"Account rate is undefined for this account!"}}. A throttled call
+// sends `err` alone. The client reports either as `WizmoResult.error`; this is
+// the shape of `text` when it does.
 export interface ErrorResponse {
-  /** Human-readable error summary. */
-  err: string;
-  /** Structured error detail. */
-  error: {
-    /** Numeric error code (see error code list in docs). */
-    code: string;
-    /** Description of the error. */
-    description: string;
-    /** Additional context, when available. */
-    context?: string;
-  };
+  /** Human-readable error summary; not always sent, sometimes the only field. */
+  err?: string;
+  /** Structured error detail; absent when `err` is sent alone. */
+  error?: WizmoErrorDetail;
   /** Server-side processing time in milliseconds. */
   perfmilli?: string;
 }
 
-// ---------- Response types (union with ErrorResponse) ----------
+/** Wizmo's error object, at the top level of a response or inside a reply. */
+export interface WizmoErrorDetail {
+  /** Error code (see the error code list in the docs); the live API sends text. */
+  code: string;
+  /** Description of the error. */
+  description: string;
+  /** Additional context, when available. */
+  context?: string;
+}
+
+/**
+ * A reply as the live API sends it: its `error` is Wizmo's error object, where
+ * the XSDs declare a list. The client reports either as `WizmoResult.error`.
+ */
+type Reply<T> = Omit<T, 'error'> & { error?: WizmoErrorDetail | string[] };
+
+// ---------- Response types ----------
 import type _ShipmentResponse from './generated/shipmentresponse/Shipmentresponse.ts';
 import type _CancelShipmentResponse from './generated/cancelshipmentresponse/Cancelshipmentresponse.ts';
 import type _ReturnResponse from './generated/returnresponse/Returnresponse.ts';
@@ -68,16 +106,16 @@ export interface ShipmentResponseExtras {
   deliverydays?: string;
 }
 
-export type ShipmentResponse = (_ShipmentResponse & ShipmentResponseExtras) | ErrorResponse;
-export type CancelShipmentResponse = _CancelShipmentResponse | ErrorResponse;
-export type ReturnResponse = _ReturnResponse | ErrorResponse;
+export type ShipmentResponse = Reply<_ShipmentResponse> & ShipmentResponseExtras;
+export type CancelShipmentResponse = Reply<_CancelShipmentResponse>;
+export type ReturnResponse = Reply<_ReturnResponse>;
 /**
  * The live API wraps a reprint in `shipmentresponse`, not the documented
  * `reprintresponse`; the client unwraps either.
  */
-export type ReprintResponse = _ReprintResponse | ErrorResponse;
-export type ManifestResponse = _ManifestResponse | ErrorResponse;
-export type CancelPalletResponse = _CancelPalletResponse | ErrorResponse;
+export type ReprintResponse = Reply<_ReprintResponse>;
+export type ManifestResponse = Reply<_ManifestResponse>;
+export type CancelPalletResponse = Reply<_CancelPalletResponse>;
 
 // ---------- Manual response overrides ----------
 // The generated types for the following shapes don't match the documented JSON
@@ -98,19 +136,26 @@ export interface TrackingEvent {
   country?: string;
 }
 
-/** Tracking response — list of events for a tracking number. */
-interface _TrackingResponse {
-  /** Tracking number being reported on. */
+/**
+ * Tracking response — list of events for a tracking number. A number Wizmo
+ * does not know comes back as `tracknbr` alone (live API; no error).
+ */
+export interface TrackingResponse {
+  /** Tracking number being reported on; the carrier's, whatever was asked for. */
   tracknbr: string;
-  /** Customer reference, when available. */
+  /** Carrier, e.g. `UniUni` or `USPS` (live API; not in the docs). */
+  carrier?: string;
+  /**
+   * Customer reference. On an overlabel account the live API returns Wizmo's
+   * own `WZ…` id here, and a lookup by the customer reference finds nothing.
+   */
   reference?: string;
-  /** Tracking events, most recent first. */
-  trackingevent: TrackingEvent[];
+  /** Tracking events, most recent first; absent for an unknown number. */
+  trackingevent?: TrackingEvent[];
 }
-export type TrackingResponse = _TrackingResponse | ErrorResponse;
 
 /** Rate shipment response — pricing breakdown. */
-interface _RateShipmentResponse {
+export interface RateShipmentResponse {
   /** ISO 4217 currency code. */
   currency: string;
   /** Pre-tax amount. */
@@ -125,11 +170,12 @@ interface _RateShipmentResponse {
   deliverydays?: string;
   /** Final-mile carrier, e.g. `Uni Uni` (live API; not in the docs). */
   carrier?: string;
+  /** Why no rate came back, e.g. `Can not locate cost rates` (live API; reported as `error`). */
+  rateerror?: string;
 }
-export type RateShipmentResponse = _RateShipmentResponse | ErrorResponse;
 
 /** Pallet creation response. */
-interface _PalletResponse {
+export interface PalletResponse {
   /** Optional pallet reference number echoed from the request. */
   reference?: string;
   /** Tracking number assigned to the pallet. */
@@ -137,4 +183,3 @@ interface _PalletResponse {
   /** Pallet label content. PDF/PNG are base64-encoded; ZPL is raw. */
   label: string;
 }
-export type PalletResponse = _PalletResponse | ErrorResponse;
