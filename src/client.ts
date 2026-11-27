@@ -54,6 +54,18 @@ export interface WizmoClient {
 const BASE_URL = 'https://portal.shipwizmo.com/api';
 
 /**
+ * The reply's `<op>response` key: the operation's own, else the only
+ * `*response` key present. The live API does not always follow the docs:
+ * `reprint` answers in `shipmentresponse`, not `reprintresponse`.
+ */
+function replyKeyOf(result: Record<string, unknown>, operation: string): string | undefined {
+  const own = `${operation}response`;
+  if (own in result) return own;
+  const keys = Object.keys(result).filter((k) => k.endsWith('response'));
+  return keys.length === 1 ? keys[0] : undefined;
+}
+
+/**
  * Wizmo Online Shipping API client.
  *
  * Each method posts a single-operation request to the Wizmo endpoint and
@@ -88,7 +100,7 @@ export default function Wizmo(options: WizmoOptions): WizmoClient {
       body,
     });
 
-    const result = await response.json() as Record<string, unknown>;
+    const result = (await response.json()) as Record<string, unknown>;
 
     if (debug) {
       console.log(`[wizmo] <--      ${BASE_URL} ${JSON.stringify(result)}`);
@@ -98,12 +110,13 @@ export default function Wizmo(options: WizmoOptions): WizmoClient {
       return result as T;
     }
 
-    const envelopeFieldName = `${operation}response`
-
-    if(envelopeFieldName in result) {
+    const envelopeFieldName = replyKeyOf(result, operation);
+    if (envelopeFieldName) {
       return result[envelopeFieldName] as T;
     }
-    console.error(`Expecting ${envelopeFieldName} in response, but found only: ${Object.keys(result).join('|')}`);
+    console.error(
+      `Expecting ${operation}response in response, but found only: ${Object.keys(result).join('|')}`,
+    );
     return result as T;
   }
 

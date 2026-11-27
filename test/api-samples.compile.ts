@@ -194,6 +194,18 @@ export const shipmentResponseSample: ShipmentResponse = {
   label: '^XA^CF,0,0,0^PR12^MD30^PW800^POI^CI13^LH0,20\n^FO12...Value Truncated',
 };
 
+// Live API (not in the docs): the fields an overlabel shipment comes back with.
+export const shipmentResponseLive: ShipmentResponse = {
+  tracknbr: '9238290416422800050492',
+  labelformat: 'ZPL',
+  scn: '261127009203',
+  url: 'https://tools.usps.com/go/TrackConfirmAction?qtc_tLabels1=9238290416422800050492',
+  carrier: 'USPS',
+  sortcode: '',
+  label: '^XA^FDWZ00000001071508^FS^XZ',
+  alttracknbr: 'WZ00000001071508',
+};
+
 // docs/api.txt:741-760 — multi-shipment response.
 export const shipmentResponseMulti: ShipmentResponse[] = [
   {
@@ -307,6 +319,17 @@ export const rateShipmentSample: RateShipment = {
   shipperiso: 'CA',
   shipperprovince: 'ON',
   shipperpostal: 'M5B1G7',
+};
+
+// Live API: delivery estimate and carrier beyond the documented fields.
+export const rateShipmentResponseLive: RateShipmentResponse = {
+  currency: 'USD',
+  estdeliverydate: '2026-12-02',
+  deliverydays: '5',
+  subtotal: 11.09,
+  tax: 0,
+  rate: 11.09,
+  carrier: 'Uni Uni',
 };
 
 // docs/api.txt:1535-1543

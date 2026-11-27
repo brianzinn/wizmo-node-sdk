@@ -50,9 +50,31 @@ import type _ReprintResponse from './generated/reprintresponse/Reprintresponse.t
 import type _ManifestResponse from './generated/manifestresponse/Manifestresponse.ts';
 import type _CancelPalletResponse from './generated/cancelpalletresponse/Cancelpalletresponse.ts';
 
-export type ShipmentResponse = _ShipmentResponse | ErrorResponse;
+/** Fields the live API returns on a created shipment that the XSD omits. */
+export interface ShipmentResponseExtras {
+  /** Alternate (overlabel / final-mile) tracking number. */
+  alttracknbr?: string;
+  /** Shipment control number. */
+  scn?: string;
+  /** Carrier sort code, e.g. `Uni-YVR`. */
+  sortcode?: string;
+  /** ISO 4217 currency code of `rate`. */
+  currency?: string;
+  /** Total rate charged. */
+  rate?: number | string;
+  /** Estimated delivery date, `YYYY-MM-DD`. */
+  estdeliverydate?: string;
+  /** Estimated transit days. */
+  deliverydays?: string;
+}
+
+export type ShipmentResponse = (_ShipmentResponse & ShipmentResponseExtras) | ErrorResponse;
 export type CancelShipmentResponse = _CancelShipmentResponse | ErrorResponse;
 export type ReturnResponse = _ReturnResponse | ErrorResponse;
+/**
+ * The live API wraps a reprint in `shipmentresponse`, not the documented
+ * `reprintresponse`; the client unwraps either.
+ */
 export type ReprintResponse = _ReprintResponse | ErrorResponse;
 export type ManifestResponse = _ManifestResponse | ErrorResponse;
 export type CancelPalletResponse = _CancelPalletResponse | ErrorResponse;
@@ -97,6 +119,12 @@ interface _RateShipmentResponse {
   tax: number | string;
   /** Total rate (subtotal + tax). */
   rate: number | string;
+  /** Estimated delivery date, `YYYY-MM-DD` (live API; not in the docs). */
+  estdeliverydate?: string;
+  /** Estimated transit days (live API; not in the docs). */
+  deliverydays?: string;
+  /** Final-mile carrier, e.g. `Uni Uni` (live API; not in the docs). */
+  carrier?: string;
 }
 export type RateShipmentResponse = _RateShipmentResponse | ErrorResponse;
 

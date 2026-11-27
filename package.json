@@ -1,8 +1,8 @@
 {
   "name": "wizmo-node-sdk",
-  "version": "0.0.2",
-  "description": "Node SDK for the Wizmo Online Shipping API with TypeScript typings.",
-  "license": "ISC",
+  "version": "0.0.3",
+  "description": "Node SDK for the Wizmo Online Shipping API (Broad Reach's Wizmo-Legacy API) with TypeScript typings.",
+  "license": "Unlicense",
   "author": "Brian Zinn",
   "type": "module",
   "main": "dist/index.js",
@@ -18,6 +18,7 @@
   "keywords": [
     "wizmo",
     "shipwizmo",
+    "broadreach",
     "shipping",
     "logistics",
     "sdk",
